@@ -1,11 +1,11 @@
 {
- "v": "1.12",
+ "v": "1.12.1",
  "file": "index.html",
- "sha256": "be9a2c3b3ac3673fc1723764945458580bf3d1b0886bdc0c1ab461b35c7df3ff",
+ "sha256": "b965754fa0f659ecc2cbe3dd2b128cb0afe4674e19f2d47f10e36b515e217c82",
  "min_shell": "2.1.0",
  "notes": {
-  "ru": "Долговые и кредитные счета: в настройках счёта переключатель «Долговой / кредитный счёт». Такие счета показываются отдельным блоком и не входят в общий баланс вверху. Своя кнопка выбора файла копии.",
-  "az": "Borc / kredit hesabları: hesab ayarlarında «Borc / kredit hesabı» açarı. Belə hesablar ayrıca blokda göstərilir və yuxarıdakı ümumi balansa daxil olmur. Surət faylı üçün öz düyməsi.",
-  "en": "Debt / loan accounts: a switch in account settings. They are listed separately and excluded from the total balance. Own file-choose button for backups."
+  "ru": "Долговые и кредитные счета перенесены во вкладку «Долги»; в «Счетах» остались только ваши деньги.",
+  "az": "Borc və kredit hesabları «Borclar» bölməsinə köçürüldü; «Hesablar»da yalnız öz pulunuz qaldı.",
+  "en": "Debt and loan accounts moved to the Debts tab; Accounts shows only your own money."
  }
 }
