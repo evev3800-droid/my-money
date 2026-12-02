@@ -8,8 +8,16 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
+
+      # Страница для обновления «по воздуху» (web/) должна совпадать со встроенной в APK
+      - name: Проверка web/
+        run: |
+          cmp app/assets/www/index.html web/index.html
+          python3 -c "import json,hashlib;j=json.load(open('web/version.json'));h=hashlib.sha256(open('web/index.html','rb').read()).hexdigest();assert h==j['sha256'],'sha256 mismatch';print('web',j['v'])"
 
       - uses: actions/setup-java@v4
         with:
@@ -60,3 +68,13 @@ jobs:
         with:
           name: ${{ env.APK_NAME }}
           path: app/my_money_v*.apk
+
+      - name: Выпуск (Releases) — постоянная ссылка на APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.APK_NAME }}
+          name: ${{ env.APK_NAME }}
+          make_latest: true
+          files: app/my_money_v*.apk
+          body: |
+            Скачайте файл .apk ниже и установите поверх прежней версии — данные сохранятся.

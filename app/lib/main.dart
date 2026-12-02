@@ -25,8 +25,9 @@ const Color kBg = Color(0xFF121417);
 /// Версия самой оболочки (APK).
 const String kShellVersion = '2.1.0';
 
-/// Откуда брать обновления страницы (GitHub Pages публичного репозитория my-money-web).
-const String kUpdateUrl = 'https://evev3800-droid.github.io/my-money-web/';
+/// Откуда брать обновления страницы: папка web/ публичного репозитория my-money.
+const String kUpdateUrl =
+    'https://raw.githubusercontent.com/evev3800-droid/my-money/main/web/';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
