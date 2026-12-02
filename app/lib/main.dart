@@ -1,0 +1,433 @@
+// Мои деньги v2.1 — Android-оболочка.
+// Внутри работает то же приложение, что и в браузере (assets/www/index.html).
+// Данные хранятся в памяти самого приложения на телефоне.
+//
+// v2.1: обновление «по воздуху». Оболочка сама проверяет новую версию страницы
+// (kUpdateUrl/version.json), по кнопке скачивает её, проверяет контрольную сумму
+// и запускает без переустановки APK. Прежняя версия хранится для отката.
+// Если новая версия не запустилась за 15 секунд — автоматический откат.
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:crypto/crypto.dart';
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:webview_flutter/webview_flutter.dart';
+import 'package:webview_flutter_android/webview_flutter_android.dart';
+
+const String kBaseUrl = 'https://mymoney.app/';
+const Color kBg = Color(0xFF121417);
+
+/// Версия самой оболочки (APK).
+const String kShellVersion = '2.1.0';
+
+/// Откуда брать обновления страницы (GitHub Pages публичного репозитория my-money-web).
+const String kUpdateUrl = 'https://evev3800-droid.github.io/my-money-web/';
+
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(const MyMoneyApp());
+}
+
+/// Версия страницы из <meta name="mm-version" content="1.11">.
+String? htmlVersion(String html) {
+  final m = RegExp(r'<meta name="mm-version" content="([0-9.]+)"').firstMatch(html);
+  return m?.group(1);
+}
+
+/// Сравнение версий вида 1.10.3: >0 если a новее b.
+int cmpVer(String a, String b) {
+  final x = a.split('.').map((e) => int.tryParse(e) ?? 0).toList();
+  final y = b.split('.').map((e) => int.tryParse(e) ?? 0).toList();
+  final n = x.length > y.length ? x.length : y.length;
+  for (var i = 0; i < n; i++) {
+    final p = i < x.length ? x[i] : 0;
+    final q = i < y.length ? y[i] : 0;
+    if (p != q) return p - q;
+  }
+  return 0;
+}
+
+class MyMoneyApp extends StatelessWidget {
+  const MyMoneyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Мои деньги',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(colorSchemeSeed: Colors.teal, useMaterial3: true),
+      home: const WebShell(),
+    );
+  }
+}
+
+class WebShell extends StatefulWidget {
+  const WebShell({super.key});
+
+  @override
+  State<WebShell> createState() => _WebShellState();
+}
+
+class _WebShellState extends State<WebShell> {
+  WebViewController? _controller;
+
+  String _curHtml = '';
+  String _curV = '0';
+  bool _fromCache = false;
+  bool _checked = false;
+  bool _busy = false;
+  Map<String, dynamic>? _pending;
+  Timer? _watchdog;
+
+  @override
+  void initState() {
+    super.initState();
+    _init();
+  }
+
+  @override
+  void dispose() {
+    _watchdog?.cancel();
+    super.dispose();
+  }
+
+  // ---------- файлы версий ----------
+
+  Future<Directory> _wwwDir() async {
+    final base = await getApplicationSupportDirectory();
+    final d = Directory('${base.path}/www');
+    if (!await d.exists()) await d.create(recursive: true);
+    return d;
+  }
+
+  Future<Map<String, dynamic>> _readMeta() async {
+    try {
+      final f = File('${(await _wwwDir()).path}/meta.json');
+      if (await f.exists()) {
+        return jsonDecode(await f.readAsString()) as Map<String, dynamic>;
+      }
+    } catch (_) {}
+    return <String, dynamic>{};
+  }
+
+  Future<void> _writeMeta(Map<String, dynamic> m) async {
+    final f = File('${(await _wwwDir()).path}/meta.json');
+    await f.writeAsString(jsonEncode(m));
+  }
+
+  Future<String?> _prevVersion() async {
+    try {
+      final f = File('${(await _wwwDir()).path}/prev.html');
+      if (await f.exists()) return htmlVersion(await f.readAsString());
+    } catch (_) {}
+    return null;
+  }
+
+  /// Какую страницу запускать: скачанную (если новее встроенной или закреплена
+  /// откатом) или встроенную в APK.
+  Future<String> _chooseHtml() async {
+    final bundled = await rootBundle.loadString('assets/www/index.html');
+    final bv = htmlVersion(bundled) ?? '0';
+    try {
+      final d = await _wwwDir();
+      final f = File('${d.path}/index.html');
+      if (await f.exists()) {
+        final cached = await f.readAsString();
+        final cv = htmlVersion(cached);
+        final meta = await _readMeta();
+        if (cv != null && (meta['pin'] == true || cmpVer(cv, bv) > 0)) {
+          _curV = cv;
+          _fromCache = true;
+          return cached;
+        }
+      }
+    } catch (_) {}
+    _curV = bv;
+    _fromCache = false;
+    return bundled;
+  }
+
+  // ---------- запуск ----------
+
+  Future<void> _init() async {
+    final controller = WebViewController();
+    await controller.setJavaScriptMode(JavaScriptMode.unrestricted);
+    await controller.setBackgroundColor(kBg);
+    await controller.addJavaScriptChannel(
+      'MMNative',
+      onMessageReceived: _onMessage,
+    );
+    await controller.setNavigationDelegate(
+      NavigationDelegate(
+        onNavigationRequest: (NavigationRequest request) {
+          final url = request.url;
+          if (url.startsWith(kBaseUrl) ||
+              url.startsWith('about:') ||
+              url.startsWith('data:') ||
+              url.startsWith('blob:')) {
+            return NavigationDecision.navigate;
+          }
+          return NavigationDecision.prevent;
+        },
+      ),
+    );
+
+    final platform = controller.platform;
+    if (platform is AndroidWebViewController) {
+      await platform.setOnShowFileSelector(_pickFiles);
+    }
+
+    _controller = controller;
+    final html = await _chooseHtml();
+    final meta = await _readMeta();
+    await _load(html, watch: _fromCache && meta['verified'] != true);
+
+    if (!mounted) return;
+    setState(() {});
+  }
+
+  /// Загружает страницу. Адрес (baseUrl) всегда один и тот же —
+  /// поэтому данные (localStorage) сохраняются при смене версии.
+  Future<void> _load(String html, {bool watch = false}) async {
+    _curHtml = html;
+    _curV = htmlVersion(html) ?? _curV;
+    _watchdog?.cancel();
+    _watchdog = null;
+    if (watch) {
+      _watchdog = Timer(const Duration(seconds: 15), () => _rollback(auto: true));
+    }
+    await _controller?.loadHtmlString(html, baseUrl: kBaseUrl);
+  }
+
+  Future<void> _js(String code) async {
+    try {
+      await _controller?.runJavaScript(code);
+    } catch (_) {}
+  }
+
+  // ---------- обновление ----------
+
+  Future<List<int>> _get(String url) async {
+    final client = HttpClient()..connectionTimeout = const Duration(seconds: 10);
+    try {
+      final req = await client.getUrl(Uri.parse(url));
+      final res = await req.close().timeout(const Duration(seconds: 30));
+      if (res.statusCode != 200) {
+        throw HttpException('HTTP ${res.statusCode}');
+      }
+      return await res
+          .fold<List<int>>(<int>[], (a, b) => a..addAll(b))
+          .timeout(const Duration(seconds: 60));
+    } finally {
+      client.close(force: true);
+    }
+  }
+
+  Future<void> _check({required bool silent}) async {
+    try {
+      final t = DateTime.now().millisecondsSinceEpoch;
+      final bytes = await _get('${kUpdateUrl}version.json?t=$t');
+      final j = jsonDecode(utf8.decode(bytes)) as Map<String, dynamic>;
+      final v = j['v']?.toString();
+      final minShell = j['min_shell']?.toString();
+      final shellOk = minShell == null || cmpVer(kShellVersion, minShell) >= 0;
+      if (v != null && shellOk && cmpVer(v, _curV) > 0) {
+        _pending = j;
+        await _js('window.mmUpd && mmUpd(${jsonEncode(j)});');
+      } else if (!silent) {
+        await _js('window.mmUpdNone && mmUpdNone(${jsonEncode(_curV)});');
+      }
+    } catch (_) {
+      if (!silent) await _js('window.mmUpdErr && mmUpdErr("net");');
+    }
+  }
+
+  Future<void> _update() async {
+    if (_busy) return;
+    _busy = true;
+    try {
+      if (_pending == null) await _check(silent: true);
+      final j = _pending;
+      if (j == null) {
+        await _js('window.mmUpdNone && mmUpdNone(${jsonEncode(_curV)});');
+        return;
+      }
+      final v = j['v'].toString();
+      final file = (j['file'] ?? 'index.html').toString();
+      final bytes = await _get('$kUpdateUrl$file?v=$v');
+      final want = j['sha256']?.toString().toLowerCase();
+      if (want != null && sha256.convert(bytes).toString() != want) {
+        throw const FormatException('sha256');
+      }
+      final html = utf8.decode(bytes);
+      if (htmlVersion(html) != v) throw const FormatException('version');
+
+      final d = await _wwwDir();
+      await File('${d.path}/prev.html').writeAsString(_curHtml);
+      await File('${d.path}/index.html').writeAsString(html);
+      await _writeMeta(<String, dynamic>{'verified': false, 'pin': false});
+      _pending = null;
+      _fromCache = true;
+      await _load(html, watch: true);
+    } catch (_) {
+      await _js('window.mmUpdErr && mmUpdErr("net");');
+    } finally {
+      _busy = false;
+    }
+  }
+
+  /// Откат: меняет местами текущую и предыдущую версии.
+  Future<void> _rollback({bool auto = false}) async {
+    try {
+      final d = await _wwwDir();
+      final prevF = File('${d.path}/prev.html');
+      final curF = File('${d.path}/index.html');
+      String html;
+      if (await prevF.exists()) {
+        html = await prevF.readAsString();
+        final cur = _curHtml;
+        await curF.writeAsString(html);
+        if (auto) {
+          await prevF.delete();
+        } else {
+          await prevF.writeAsString(cur);
+        }
+      } else {
+        // нет предыдущей — возвращаемся к встроенной в APK
+        if (await curF.exists()) await curF.delete();
+        html = await rootBundle.loadString('assets/www/index.html');
+      }
+      await _writeMeta(<String, dynamic>{'verified': true, 'pin': true});
+      _fromCache = true;
+      await _load(html);
+      if (auto) {
+        Future.delayed(const Duration(seconds: 2),
+            () => _js('window.mmUpdErr && mmUpdErr("rb");'));
+      }
+    } catch (_) {}
+  }
+
+  Future<void> _onBootOk() async {
+    _watchdog?.cancel();
+    _watchdog = null;
+    if (_fromCache) {
+      final meta = await _readMeta();
+      if (meta['verified'] != true) {
+        meta['verified'] = true;
+        await _writeMeta(meta);
+      }
+    }
+    final info = <String, dynamic>{
+      'shell': kShellVersion,
+      'v': _curV,
+      'prev': await _prevVersion(),
+      'src': _fromCache ? 'update' : 'app',
+    };
+    await _js('window.mmShellInfo && mmShellInfo(${jsonEncode(info)});');
+    if (!_checked) {
+      _checked = true;
+      await _check(silent: true);
+    }
+  }
+
+  // ---------- файлы ----------
+
+  /// <input type="file"> на странице: выбор PDF / Excel / CSV / резервной копии.
+  Future<List<String>> _pickFiles(FileSelectorParams params) async {
+    final result = await FilePicker.platform.pickFiles(
+      allowMultiple: params.mode == FileSelectorMode.openMultiple,
+    );
+    if (result == null) return <String>[];
+    return result.files
+        .where((f) => f.path != null)
+        .map((f) => Uri.file(f.path!).toString())
+        .toList();
+  }
+
+  /// Сообщения со страницы:
+  ///  {t:'save', name, data | b64} — сохранить файл на телефон;
+  ///  {t:'ok'}  — страница запустилась; {t:'chk'} — проверить обновление;
+  ///  {t:'upd'} — установить обновление; {t:'rb'} — вернуть предыдущую версию.
+  Future<void> _onMessage(JavaScriptMessage message) async {
+    Map<String, dynamic> msg;
+    try {
+      msg = jsonDecode(message.message) as Map<String, dynamic>;
+    } catch (_) {
+      return;
+    }
+    switch (msg['t']) {
+      case 'ok':
+        await _onBootOk();
+        return;
+      case 'chk':
+        await _check(silent: false);
+        return;
+      case 'upd':
+        await _update();
+        return;
+      case 'rb':
+        await _rollback();
+        return;
+      case 'save':
+        bool ok = false;
+        try {
+          final name = (msg['name'] ?? 'Moi_dengi.txt').toString();
+          final b64 = msg['b64'];
+          final Uint8List bytes = b64 != null
+              ? base64Decode(b64.toString())
+              : Uint8List.fromList(utf8.encode((msg['data'] ?? '').toString()));
+          final path = await FilePicker.platform.saveFile(
+            dialogTitle: 'Сохранить файл',
+            fileName: name,
+            bytes: bytes,
+          );
+          ok = path != null;
+        } catch (_) {
+          ok = false;
+        }
+        await _js('window.mmSaved && window.mmSaved(${ok ? 'true' : 'false'});');
+        return;
+    }
+  }
+
+  /// Кнопка «Назад»: сначала закрывает окна приложения, потом выходит.
+  Future<void> _onBack() async {
+    final controller = _controller;
+    if (controller == null) {
+      await SystemNavigator.pop();
+      return;
+    }
+    try {
+      final result = await controller
+          .runJavaScriptReturningResult('window.mmBack ? mmBack() : false');
+      final closed = result == true || result.toString() == 'true';
+      if (!closed) await SystemNavigator.pop();
+    } catch (_) {
+      await SystemNavigator.pop();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final controller = _controller;
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (bool didPop, Object? result) {
+        if (!didPop) _onBack();
+      },
+      child: Scaffold(
+        backgroundColor: kBg,
+        body: SafeArea(
+          child: controller == null || _curHtml.isEmpty
+              ? const Center(child: CircularProgressIndicator())
+              : WebViewWidget(controller: controller),
+        ),
+      ),
+    );
+  }
+}
