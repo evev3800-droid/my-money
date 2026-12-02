@@ -1,11 +1,11 @@
 {
- "v": "1.11",
+ "v": "1.11.1",
  "file": "index.html",
- "sha256": "6692121a32fb434668c036e49d514c49afb512ae69b9873782f5876ff1c540ee",
+ "sha256": "8d58f9b73ecbb3f8f0ea14ccd8c8479569ccf16d3be4595de41025f76df45d26",
  "min_shell": "2.1.0",
  "notes": {
-  "ru": "Обновление «по воздуху» (Android): приложение само проверяет новую версию и обновляется одной кнопкой, без переустановки. Данные сохраняются. В «О приложении» — «Проверить обновления» и «Вернуть предыдущую версию».",
-  "az": "Havadan yeniləmə (Android): tətbiq yeni versiyanı özü yoxlayır və bir düymə ilə yenilənir, məlumatlar qalır. «Proqram haqqında» — yoxlama və əvvəlki versiyaya qayıtma.",
-  "en": "Over-the-air updates (Android): the app checks for a new version and updates with one tap, data is kept. About: check for updates and roll back."
+  "ru": "Восстановление из копии сохраняет язык и оформление, данные из копии не сбрасываются при следующем запуске.",
+  "az": "Surətdən bərpa dil və görünüşü saxlayır, növbəti açılışda məlumatlar sıfırlanmır.",
+  "en": "Restoring a backup keeps language and theme and is not reset on next start."
  }
 }
