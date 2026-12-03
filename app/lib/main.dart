@@ -6,6 +6,7 @@
 // (kUpdateUrl/version.json), по кнопке скачивает её, проверяет контрольную сумму
 // и запускает без переустановки APK. Прежняя версия хранится для отката.
 // Если новая версия не запустилась за 15 секунд — автоматический откат.
+// v2.2: вход по отпечатку пальца (local_auth), PIN-код остаётся запасным.
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -15,6 +16,7 @@ import 'package:crypto/crypto.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:local_auth/local_auth.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_android/webview_flutter_android.dart';
@@ -23,7 +25,7 @@ const String kBaseUrl = 'https://mymoney.app/';
 const Color kBg = Color(0xFF121417);
 
 /// Версия самой оболочки (APK).
-const String kShellVersion = '2.1.0';
+const String kShellVersion = '2.2.0';
 
 /// Откуда брать обновления страницы: папка web/ публичного репозитория my-money.
 const String kUpdateUrl =
@@ -84,6 +86,8 @@ class _WebShellState extends State<WebShell> {
   bool _busy = false;
   Map<String, dynamic>? _pending;
   Timer? _watchdog;
+  final LocalAuthentication _auth = LocalAuthentication();
+  bool _authBusy = false;
 
   @override
   void initState() {
@@ -336,6 +340,37 @@ class _WebShellState extends State<WebShell> {
     }
   }
 
+  // ---------- отпечаток пальца ----------
+
+  Future<bool> _bioAvailable() async {
+    try {
+      if (!await _auth.isDeviceSupported()) return false;
+      if (!await _auth.canCheckBiometrics) return false;
+      final list = await _auth.getAvailableBiometrics();
+      return list.isNotEmpty;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  Future<bool> _bioAuth(String reason) async {
+    if (_authBusy) return false;
+    _authBusy = true;
+    try {
+      return await _auth.authenticate(
+        localizedReason: reason,
+        options: const AuthenticationOptions(
+          biometricOnly: true,
+          stickyAuth: true,
+        ),
+      );
+    } catch (_) {
+      return false;
+    } finally {
+      _authBusy = false;
+    }
+  }
+
   // ---------- файлы ----------
 
   /// <input type="file"> на странице: выбор PDF / Excel / CSV / резервной копии.
@@ -353,7 +388,8 @@ class _WebShellState extends State<WebShell> {
   /// Сообщения со страницы:
   ///  {t:'save', name, data | b64} — сохранить файл на телефон;
   ///  {t:'ok'}  — страница запустилась; {t:'chk'} — проверить обновление;
-  ///  {t:'upd'} — установить обновление; {t:'rb'} — вернуть предыдущую версию.
+  ///  {t:'upd'} — установить обновление; {t:'rb'} — вернуть предыдущую версию;
+  ///  {t:'bioq'} — есть ли отпечаток; {t:'bio', reason} — проверить отпечаток.
   Future<void> _onMessage(JavaScriptMessage message) async {
     Map<String, dynamic> msg;
     try {
@@ -373,6 +409,13 @@ class _WebShellState extends State<WebShell> {
         return;
       case 'rb':
         await _rollback();
+        return;
+      case 'bioq':
+        await _js('window.mmBioAvail && mmBioAvail(${await _bioAvailable()});');
+        return;
+      case 'bio':
+        final bioOk = await _bioAuth((msg['reason'] ?? 'Мои деньги').toString());
+        await _js('window.mmBio && mmBio($bioOk);');
         return;
       case 'save':
         bool ok = false;

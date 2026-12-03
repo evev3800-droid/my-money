@@ -1,11 +1,11 @@
 {
- "v": "1.12.1",
+ "v": "1.13",
  "file": "index.html",
- "sha256": "b965754fa0f659ecc2cbe3dd2b128cb0afe4674e19f2d47f10e36b515e217c82",
+ "sha256": "aaee72c58cf4ffb79f9df01fcb528b7657521a36777465a0e90a068208dd965a",
  "min_shell": "2.1.0",
  "notes": {
-  "ru": "Долговые и кредитные счета перенесены во вкладку «Долги»; в «Счетах» остались только ваши деньги.",
-  "az": "Borc və kredit hesabları «Borclar» bölməsinə köçürüldü; «Hesablar»da yalnız öz pulunuz qaldı.",
-  "en": "Debt and loan accounts moved to the Debts tab; Accounts shows only your own money."
+  "ru": "Вход по отпечатку пальца (Android 2.2): Меню → PIN-код → «Вход по отпечатку пальца». PIN-код остаётся запасным.",
+  "az": "Barmaq izi ilə giriş (Android 2.2): Menyu → PIN kod → «Barmaq izi ilə giriş». PIN kod ehtiyat üsul kimi qalır.",
+  "en": "Fingerprint unlock (Android 2.2): Menu → PIN → Fingerprint unlock. The PIN stays as a fallback."
  }
 }
