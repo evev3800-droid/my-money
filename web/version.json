@@ -1,11 +1,11 @@
 {
- "v": "1.13.2",
+ "v": "1.13.3",
  "file": "index.html",
- "sha256": "ef888bffb8408da2a8f64b92f3e82e44fb4c5415ed4d8ff435dd227fc196fd98",
+ "sha256": "66795b9b46f9b14846556e06fae2c707d00cf869ed56274c31fb9b69ab2d61ec",
  "min_shell": "2.1.0",
  "notes": {
-  "ru": "Категории: диаграмма расходов и приходов теперь всегда на одном месте, даже если категорий мало.",
-  "az": "Kateqoriyalar: xərc və gəlir diaqramı indi həmişə eyni yerdədir, kateqoriya az olsa da.",
-  "en": "Categories: the expense and income chart now always stays in the same place."
+  "ru": "Категории: диаграмма поднята вверх — сразу под первым рядом, одинаково для расходов и приходов.",
+  "az": "Kateqoriyalar: diaqram yuxarı qaldırıldı — birinci sıranın altında, xərc və gəlir üçün eyni yerdə.",
+  "en": "Categories: the chart moved up, right under the first row, same for expenses and income."
  }
 }
