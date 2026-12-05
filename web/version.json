@@ -1,11 +1,11 @@
 {
- "v": "1.13",
+ "v": "1.13.1",
  "file": "index.html",
- "sha256": "aaee72c58cf4ffb79f9df01fcb528b7657521a36777465a0e90a068208dd965a",
+ "sha256": "166671729ff8aa6c5b1a8ca8068279df43e595f1bb427f716d2518e81d58e889",
  "min_shell": "2.1.0",
  "notes": {
-  "ru": "Вход по отпечатку пальца (Android 2.2): Меню → PIN-код → «Вход по отпечатку пальца». PIN-код остаётся запасным.",
-  "az": "Barmaq izi ilə giriş (Android 2.2): Menyu → PIN kod → «Barmaq izi ilə giriş». PIN kod ehtiyat üsul kimi qalır.",
-  "en": "Fingerprint unlock (Android 2.2): Menu → PIN → Fingerprint unlock. The PIN stays as a fallback."
+  "ru": "Исправлено: после «Удалить все данные» в Android оставался пустой чёрный экран.",
+  "az": "Düzəldildi: Android-də «Bütün məlumatları sil»dən sonra boş qara ekran qalırdı.",
+  "en": "Fixed: blank black screen on Android after «Delete all data»."
  }
 }
