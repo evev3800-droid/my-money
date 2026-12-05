@@ -1,11 +1,11 @@
 {
- "v": "1.13.3",
+ "v": "1.14",
  "file": "index.html",
- "sha256": "66795b9b46f9b14846556e06fae2c707d00cf869ed56274c31fb9b69ab2d61ec",
+ "sha256": "3f4846a15cbecdae501a1d200192c43b43a77a39a675e22b703d8f27830f8706",
  "min_shell": "2.1.0",
  "notes": {
-  "ru": "Категории: диаграмма поднята вверх — сразу под первым рядом, одинаково для расходов и приходов.",
-  "az": "Kateqoriyalar: diaqram yuxarı qaldırıldı — birinci sıranın altında, xərc və gəlir üçün eyni yerdə.",
-  "en": "Categories: the chart moved up, right under the first row, same for expenses and income."
+  "ru": "Новый экран счёта: своя иконка и цвет, тип (обычный, сбережения, долг/кредит), валюта, описание, остаток на счёте, кредитный лимит, «Учитывать в общем балансе» и архивные счета.",
+  "az": "Yeni hesab ekranı: öz ikon və rəng, növ (adi, yığım, borc/kredit), valyuta, təsvir, hesabda qalıq, kredit limiti, «Ümumi balansa daxil et» və arxiv hesablar.",
+  "en": "New account screen: own icon and colour, type (regular, savings, debt/loan), currency, description, balance, credit limit, include in total, archived accounts."
  }
 }
