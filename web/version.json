@@ -1,11 +1,11 @@
 {
- "v": "1.15",
+ "v": "1.15.1",
  "file": "index.html",
- "sha256": "ac51d16e0fc4c21ca56027d6d256e0d257cb05174ea25307e31324d3ecc2b0f0",
+ "sha256": "42d4764a3781501e5684b5bbbc7c71f8534e93b6c8515f3622bf949f582aebae",
  "min_shell": "2.1.0",
  "notes": {
-  "ru": "Порядок можно менять пальцем: удерживайте счёт или операцию и перетащите выше или ниже. Операции — в пределах одного дня.",
-  "az": "Sıranı barmaqla dəyişmək olar: hesabı və ya əməliyyatı basılı saxlayın və yuxarı-aşağı sürüşdürün. Əməliyyatlar — bir gün daxilində.",
-  "en": "Reorder by finger: hold an account or operation and drag it up or down. Operations within one day."
+  "ru": "«О приложении»: показана только последняя версия, все изменения — в разделе «История версий».",
+  "az": "«Proqram haqqında»: yalnız son versiya göstərilir, bütün dəyişikliklər — «Versiya tarixçəsi» bölməsində.",
+  "en": "About: only the latest version is shown, everything else is in Version history."
  }
 }
