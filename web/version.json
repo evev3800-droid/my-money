@@ -1,11 +1,11 @@
 {
- "v": "1.14.2",
+ "v": "1.15",
  "file": "index.html",
- "sha256": "0c209869d41bf09d522f58d4e2317d6ede6ec46ce80abaa5a069506dc4da4eff",
+ "sha256": "ac51d16e0fc4c21ca56027d6d256e0d257cb05174ea25307e31324d3ecc2b0f0",
  "min_shell": "2.1.0",
  "notes": {
-  "ru": "Окно операции больше не «прыгает», когда открывается и закрывается клавиатура (нужно приложение 2.2.1).",
-  "az": "Klaviatura açılıb-bağlananda əməliyyat pəncərəsi artıq «tullanmır» (tətbiq 2.2.1 lazımdır).",
-  "en": "The operation window no longer jumps when the keyboard opens or closes (needs app 2.2.1)."
+  "ru": "Порядок можно менять пальцем: удерживайте счёт или операцию и перетащите выше или ниже. Операции — в пределах одного дня.",
+  "az": "Sıranı barmaqla dəyişmək olar: hesabı və ya əməliyyatı basılı saxlayın və yuxarı-aşağı sürüşdürün. Əməliyyatlar — bir gün daxilində.",
+  "en": "Reorder by finger: hold an account or operation and drag it up or down. Operations within one day."
  }
 }
