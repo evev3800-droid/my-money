@@ -1,11 +1,11 @@
 {
- "v": "1.13.1",
+ "v": "1.13.2",
  "file": "index.html",
- "sha256": "166671729ff8aa6c5b1a8ca8068279df43e595f1bb427f716d2518e81d58e889",
+ "sha256": "ef888bffb8408da2a8f64b92f3e82e44fb4c5415ed4d8ff435dd227fc196fd98",
  "min_shell": "2.1.0",
  "notes": {
-  "ru": "Исправлено: после «Удалить все данные» в Android оставался пустой чёрный экран.",
-  "az": "Düzəldildi: Android-də «Bütün məlumatları sil»dən sonra boş qara ekran qalırdı.",
-  "en": "Fixed: blank black screen on Android after «Delete all data»."
+  "ru": "Категории: диаграмма расходов и приходов теперь всегда на одном месте, даже если категорий мало.",
+  "az": "Kateqoriyalar: xərc və gəlir diaqramı indi həmişə eyni yerdədir, kateqoriya az olsa da.",
+  "en": "Categories: the expense and income chart now always stays in the same place."
  }
 }
