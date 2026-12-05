@@ -1,11 +1,11 @@
 {
- "v": "1.15.1",
+ "v": "1.16",
  "file": "index.html",
- "sha256": "42d4764a3781501e5684b5bbbc7c71f8534e93b6c8515f3622bf949f582aebae",
+ "sha256": "72c2de60bafb450b56257ee402fde5e53fe41013b2fd2e492c2ad21ce9dfa6f0",
  "min_shell": "2.1.0",
  "notes": {
-  "ru": "«О приложении»: показана только последняя версия, все изменения — в разделе «История версий».",
-  "az": "«Proqram haqqında»: yalnız son versiya göstərilir, bütün dəyişikliklər — «Versiya tarixçəsi» bölməsində.",
-  "en": "About: only the latest version is shown, everything else is in Version history."
+  "ru": "Защита: код приложения на телефоне сжат и запутан, обновления подписываются ключом автора (приложение 2.3 принимает только подписанные), ключи сборки убраны из открытого кода. © в «О приложении».",
+  "az": "Qoruma: telefondakı kod sıxılıb və qarışdırılıb, yeniləmələr müəllifin açarı ilə imzalanır (tətbiq 2.3 yalnız imzalıları qəbul edir), yığım açarları açıq koddan çıxarılıb. «Proqram haqqında» bölməsində ©.",
+  "en": "Protection: the code on the phone is minified and obfuscated, updates are signed by the author (app 2.3 accepts only signed ones), build keys removed from open code. © in About."
  }
 }
