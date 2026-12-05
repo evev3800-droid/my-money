@@ -1,11 +1,11 @@
 {
- "v": "1.14.1",
+ "v": "1.14.2",
  "file": "index.html",
- "sha256": "dc2d75370e36afc8a29b4fc91df91e556d0ba879830e7401a7772fe806866341",
+ "sha256": "0c209869d41bf09d522f58d4e2317d6ede6ec46ce80abaa5a069506dc4da4eff",
  "min_shell": "2.1.0",
  "notes": {
-  "ru": "На клавиатуре телефона вместо «→» теперь кнопка «Готово» — она закрывает клавиатуру (заметка, названия, описание и другие поля).",
-  "az": "Telefon klaviaturasında «→» əvəzinə «Hazır» düyməsi — klaviaturanı bağlayır (qeyd, adlar, təsvir və digər sahələr).",
-  "en": "The phone keyboard now shows «Done» instead of «→» and closes the keyboard."
+  "ru": "Окно операции больше не «прыгает», когда открывается и закрывается клавиатура (нужно приложение 2.2.1).",
+  "az": "Klaviatura açılıb-bağlananda əməliyyat pəncərəsi artıq «tullanmır» (tətbiq 2.2.1 lazımdır).",
+  "en": "The operation window no longer jumps when the keyboard opens or closes (needs app 2.2.1)."
  }
 }

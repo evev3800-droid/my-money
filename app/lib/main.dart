@@ -7,6 +7,7 @@
 // и запускает без переустановки APK. Прежняя версия хранится для отката.
 // Если новая версия не запустилась за 15 секунд — автоматический откат.
 // v2.2: вход по отпечатку пальца (local_auth), PIN-код остаётся запасным.
+// v2.2.1: клавиатура не сжимает страницу; её высота передаётся в mmKb(h).
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -25,7 +26,7 @@ const String kBaseUrl = 'https://mymoney.app/';
 const Color kBg = Color(0xFF121417);
 
 /// Версия самой оболочки (APK).
-const String kShellVersion = '2.2.0';
+const String kShellVersion = '2.2.1';
 
 /// Откуда брать обновления страницы: папка web/ публичного репозитория my-money.
 const String kUpdateUrl =
@@ -88,6 +89,7 @@ class _WebShellState extends State<WebShell> {
   Timer? _watchdog;
   final LocalAuthentication _auth = LocalAuthentication();
   bool _authBusy = false;
+  double _kb = -1;
 
   @override
   void initState() {
@@ -459,6 +461,14 @@ class _WebShellState extends State<WebShell> {
   @override
   Widget build(BuildContext context) {
     final controller = _controller;
+    final mq = MediaQuery.of(context);
+    final kb = (mq.viewInsets.bottom - mq.viewPadding.bottom).clamp(0.0, 10000.0);
+    if ((kb - _kb).abs() > 0.5) {
+      _kb = kb;
+      final h = kb.round();
+      WidgetsBinding.instance.addPostFrameCallback(
+          (_) => _js('window.mmKb && mmKb($h);'));
+    }
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (bool didPop, Object? result) {
@@ -466,6 +476,9 @@ class _WebShellState extends State<WebShell> {
       },
       child: Scaffold(
         backgroundColor: kBg,
+        // Клавиатура не сжимает страницу (раньше окно «прыгало»):
+        // высоту клавиатуры сообщаем странице, и она сама сдвигает нужное поле.
+        resizeToAvoidBottomInset: false,
         body: SafeArea(
           child: controller == null || _curHtml.isEmpty
               ? const Center(child: CircularProgressIndicator())
