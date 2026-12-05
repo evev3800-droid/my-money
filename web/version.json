@@ -1,11 +1,11 @@
 {
- "v": "1.14",
+ "v": "1.14.1",
  "file": "index.html",
- "sha256": "3f4846a15cbecdae501a1d200192c43b43a77a39a675e22b703d8f27830f8706",
+ "sha256": "dc2d75370e36afc8a29b4fc91df91e556d0ba879830e7401a7772fe806866341",
  "min_shell": "2.1.0",
  "notes": {
-  "ru": "Новый экран счёта: своя иконка и цвет, тип (обычный, сбережения, долг/кредит), валюта, описание, остаток на счёте, кредитный лимит, «Учитывать в общем балансе» и архивные счета.",
-  "az": "Yeni hesab ekranı: öz ikon və rəng, növ (adi, yığım, borc/kredit), valyuta, təsvir, hesabda qalıq, kredit limiti, «Ümumi balansa daxil et» və arxiv hesablar.",
-  "en": "New account screen: own icon and colour, type (regular, savings, debt/loan), currency, description, balance, credit limit, include in total, archived accounts."
+  "ru": "На клавиатуре телефона вместо «→» теперь кнопка «Готово» — она закрывает клавиатуру (заметка, названия, описание и другие поля).",
+  "az": "Telefon klaviaturasında «→» əvəzinə «Hazır» düyməsi — klaviaturanı bağlayır (qeyd, adlar, təsvir və digər sahələr).",
+  "en": "The phone keyboard now shows «Done» instead of «→» and closes the keyboard."
  }
 }
