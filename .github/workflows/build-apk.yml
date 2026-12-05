@@ -16,11 +16,29 @@ jobs:
       - name: Тесты страницы
         run: bash ci/test.sh
 
-      # Страница для обновления «по воздуху» (web/) должна совпадать со встроенной в APK
-      - name: Проверка web/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # Страница для телефонов: сжатый/запутанный код + подпись автора (секрет MM_UPDATE_KEY)
+      - name: Сборка страницы
+        env:
+          MM_UPDATE_KEY: ${{ secrets.MM_UPDATE_KEY }}
         run: |
-          cmp app/assets/www/index.html web/index.html
-          python3 -c "import json,hashlib;j=json.load(open('web/version.json'));h=hashlib.sha256(open('web/index.html','rb').read()).hexdigest();assert h==j['sha256'],'sha256 mismatch';print('web',j['v'])"
+          pip install --quiet cryptography
+          python3 ci/build_page.py app/assets/www/index.html web
+
+      # Обновление «по воздуху» уходит на телефоны только после успешных тестов и сборки страницы
+      - name: Публикация обновления (web/)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web
+          if ! git diff --cached --quiet; then
+            git commit -q -m "web: страница $(python3 -c "import json;print(json.load(open('web/version.json'))['v'])") [skip ci]"
+            git pull -q --rebase origin main && git push -q origin HEAD:main
+          fi
+          cp web/index.html app/assets/www/index.html
 
       - uses: actions/setup-java@v4
         with:
@@ -36,9 +54,13 @@ jobs:
       # Один и тот же ключ подписи для всех сборок:
       # новые версии ставятся поверх старых, данные в приложении сохраняются.
       - name: Ключ подписи
+        env:
+          KS: ${{ secrets.MM_KEYSTORE_B64 }}
         run: |
           mkdir -p ~/.android
-          cp ci/debug.keystore ~/.android/debug.keystore
+          if [ -n "$KS" ]; then echo "$KS" | base64 -d > ~/.android/debug.keystore; echo "ключ из секрета"
+          elif [ -f ci/debug.keystore ]; then cp ci/debug.keystore ~/.android/debug.keystore; echo "ключ из файла (временно)"
+          else echo "::error::Нет секрета MM_KEYSTORE_B64"; exit 1; fi
 
       - name: Android-часть проекта
         working-directory: app

@@ -10,18 +10,27 @@
 - `web/` — то, что телефоны скачивают при обновлении «по воздуху»
   (`https://raw.githubusercontent.com/evev3800-droid/my-money/main/web/version.json`).
   **Попадает к пользователю сразу после push в main.**
-- `.github/workflows/build-apk.yml` — на каждый push: тесты → проверка web/ → сборка APK → Releases
+- `.github/workflows/build-apk.yml` — на каждый push: тесты → сжатие и подпись страницы → web/ → сборка APK → Releases
   (`https://github.com/evev3800-droid/my-money/releases/latest`).
 
 ## Как выпускать новую версию страницы
-1. Править `app/assets/www/index.html`.
+1. Править `app/assets/www/index.html` (это исходник, читаемый код).
 2. Поднять версию в **трёх** местах: `<meta name="mm-version" content="X">`, `APPV='X'`,
    и добавить первую запись в `CHLOG=()=>[['X',L3('ru','az','en')], ...` (новые — сверху).
    Нумерация: 1.12 → 1.12.1 (правка) → 1.13 (новая функция).
 3. `bash ci/test.sh` — должно быть ALL PASS.
-4. `python3 ci/make_web.py app/assets/www/index.html web` — обновляет web/ (sha256, версия, описание из CHLOG).
-5. Commit + push в main. Через ~10 минут телефон предложит «Обновить».
+4. Commit + push в main. **web/ руками не трогать**: сборка сама сжимает и запутывает код
+   (`ci/build_page.py`, esbuild), подписывает обновление секретом `MM_UPDATE_KEY`,
+   кладёт результат в web/ (коммит от github-actions) и в APK. Через ~10 минут телефон предложит «Обновить».
+   Проверить сжатую страницу локально: `python3 ci/build_page.py app/assets/www/index.html /tmp/w`.
 Новый APK (повысить `kShellVersion` и `version:` в pubspec) нужен только при изменении `main.dart`.
+Перед push делать `git pull --rebase` — сборка сама коммитит web/.
+
+## Безопасность
+- Ключ подписи APK — секрет `MM_KEYSTORE_B64`; обновления — секрет `MM_UPDATE_KEY` (Ed25519),
+  открытый ключ — `kUpdatePub` в main.dart. Оболочка 2.3+ ставит обновление только с верной подписью.
+- Глобальных имён в сжатой странице нет: всё, что вызывает оболочка, должно быть `window.mm*`.
+- LICENSE: все права у автора.
 
 ## Правила
 - **Откат должен работать**: изменения данных только добавочные (новые необязательные поля),

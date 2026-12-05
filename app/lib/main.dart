@@ -8,12 +8,14 @@
 // Если новая версия не запустилась за 15 секунд — автоматический откат.
 // v2.2: вход по отпечатку пальца (local_auth), PIN-код остаётся запасным.
 // v2.2.1: клавиатура не сжимает страницу; её высота передаётся в mmKb(h).
+// v2.3: обновления принимаются только с подписью автора (Ed25519).
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
+import 'package:cryptography/cryptography.dart' as cg;
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -26,7 +28,11 @@ const String kBaseUrl = 'https://mymoney.app/';
 const Color kBg = Color(0xFF121417);
 
 /// Версия самой оболочки (APK).
-const String kShellVersion = '2.2.1';
+const String kShellVersion = '2.3.0';
+
+/// Открытый ключ Ed25519: обновление ставится только с подписью закрытым ключом автора
+/// (секрет MM_UPDATE_KEY в GitHub). Чужое или повреждённое обновление отклоняется.
+const String kUpdatePub = 'uYwQ9y2Mn+02Qwa7iYFzXOPSFvxvadswXWDzLJMqz48=';
 
 /// Откуда брать обновления страницы: папка web/ публичного репозитория my-money.
 const String kUpdateUrl =
@@ -271,6 +277,9 @@ class _WebShellState extends State<WebShell> {
       if (want != null && sha256.convert(bytes).toString() != want) {
         throw const FormatException('sha256');
       }
+      if (!await _sigOk(bytes, j['sig']?.toString())) {
+        throw const FormatException('signature');
+      }
       final html = utf8.decode(bytes);
       if (htmlVersion(html) != v) throw const FormatException('version');
 
@@ -285,6 +294,19 @@ class _WebShellState extends State<WebShell> {
       await _js('window.mmUpdErr && mmUpdErr("net");');
     } finally {
       _busy = false;
+    }
+  }
+
+  /// Подпись Ed25519 обновления.
+  Future<bool> _sigOk(List<int> bytes, String? sigB64) async {
+    if (sigB64 == null || sigB64.isEmpty) return false;
+    try {
+      final pub = cg.SimplePublicKey(base64Decode(kUpdatePub),
+          type: cg.KeyPairType.ed25519);
+      return await cg.Ed25519().verify(bytes,
+          signature: cg.Signature(base64Decode(sigB64), publicKey: pub));
+    } catch (_) {
+      return false;
     }
   }
 
