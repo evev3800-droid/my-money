@@ -10,6 +10,7 @@
 // v2.2.1: клавиатура не сжимает страницу; её высота передаётся в mmKb(h).
 // v2.3: обновления принимаются только с подписью автора (Ed25519).
 // v2.4: вибрация-отклик {t:'hap', k:'tap'|'ok'|'warn'}.
+// v2.5: автокопии данных (14 дней) и «Отправить копию» через меню «Поделиться».
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -22,6 +23,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:local_auth/local_auth.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_android/webview_flutter_android.dart';
 
@@ -29,7 +31,7 @@ const String kBaseUrl = 'https://mymoney.app/';
 const Color kBg = Color(0xFF121417);
 
 /// Версия самой оболочки (APK).
-const String kShellVersion = '2.4.0';
+const String kShellVersion = '2.5.0';
 
 /// Открытый ключ Ed25519: обновление ставится только с подписью закрытым ключом автора
 /// (секрет MM_UPDATE_KEY в GitHub). Чужое или повреждённое обновление отклоняется.
@@ -365,6 +367,45 @@ class _WebShellState extends State<WebShell> {
     }
   }
 
+  // ---------- автокопии ----------
+
+  static final RegExp _snapName = RegExp(r'^auto_\d{4}-\d{2}-\d{2}\.json$');
+
+  Future<Directory> _bkDir() async {
+    final base = await getApplicationSupportDirectory();
+    final d = Directory('${base.path}/backups');
+    if (!await d.exists()) await d.create(recursive: true);
+    return d;
+  }
+
+  Future<void> _snapSave(String name, String data) async {
+    if (!_snapName.hasMatch(name) || data.length < 20) return;
+    try {
+      final d = await _bkDir();
+      await File('${d.path}/$name').writeAsString(data);
+      final files = d.listSync().whereType<File>()
+          .where((f) => _snapName.hasMatch(f.uri.pathSegments.last)).toList()
+        ..sort((a, b) => b.path.compareTo(a.path));
+      for (final f in files.skip(14)) {
+        await f.delete();
+      }
+    } catch (_) {}
+  }
+
+  Future<List<Map<String, dynamic>>> _snapList() async {
+    try {
+      final d = await _bkDir();
+      final files = d.listSync().whereType<File>()
+          .where((f) => _snapName.hasMatch(f.uri.pathSegments.last)).toList()
+        ..sort((a, b) => b.path.compareTo(a.path));
+      return files
+          .map((f) => <String, dynamic>{'n': f.uri.pathSegments.last, 's': f.lengthSync()})
+          .toList();
+    } catch (_) {
+      return <Map<String, dynamic>>[];
+    }
+  }
+
   // ---------- отпечаток пальца ----------
 
   Future<bool> _bioAvailable() async {
@@ -434,6 +475,36 @@ class _WebShellState extends State<WebShell> {
         return;
       case 'rb':
         await _rollback();
+        return;
+      case 'snap':
+        await _snapSave((msg['name'] ?? '').toString(), (msg['data'] ?? '').toString());
+        return;
+      case 'snaps':
+        await _js('window.mmSnaps && mmSnaps(${jsonEncode(await _snapList())});');
+        return;
+      case 'snapget':
+        try {
+          final name = (msg['name'] ?? '').toString();
+          if (!_snapName.hasMatch(name)) return;
+          final f = File('${(await _bkDir()).path}/$name');
+          if (await f.exists()) {
+            final txt = await f.readAsString();
+            await _js('window.mmSnapData && mmSnapData(${jsonEncode(name)}, ${jsonEncode(txt)});');
+          }
+        } catch (_) {}
+        return;
+      case 'share':
+        bool shared = false;
+        try {
+          final name = (msg['name'] ?? 'MoiDengi.json').toString().replaceAll(RegExp(r'[^\w.\-]'), '_');
+          final dir = await getTemporaryDirectory();
+          final f = File('${dir.path}/$name');
+          await f.writeAsString((msg['data'] ?? '').toString());
+          final r = await Share.shareXFiles([XFile(f.path, mimeType: 'application/json')],
+              subject: name);
+          shared = r.status == ShareResultStatus.success;
+        } catch (_) {}
+        await _js('window.mmShared && mmShared($shared);');
         return;
       case 'hap':
         switch (msg['k']) {
