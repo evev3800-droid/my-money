@@ -19,12 +19,12 @@
    и добавить первую запись в `CHLOG=()=>[['X',L3('ru','az','en')], ...` (новые — сверху).
    Нумерация: 1.12 → 1.12.1 (правка) → 1.13 (новая функция).
 3. `bash ci/test.sh` — должно быть ALL PASS.
-4. Подписать и собрать web/ локально (пока секрета MM_UPDATE_KEY нет в GitHub):
-   `MM_UPDATE_KEY=$(cat /mnt/user-data/outputs/secrets/MM_UPDATE_KEY.txt) python3 ci/build_page.py app/assets/www/index.html web`
-   (ключ — у Руслана; без подписи оболочка 2.3+ обновление не примет). Когда секрет появится в GitHub,
-   сборка будет делать это сама и коммитить web/ от github-actions.
+4. Подпись и сборка web/ — делает GitHub Actions сам (секреты `MM_UPDATE_KEY` и `MM_KEYSTORE_B64` добавлены 06.12.2026):
+   коммит в web/ приходит от github-actions, поэтому перед push всегда `git pull --rebase`.
+   Локально web/ больше не собирать (иначе конфликт с коммитом сборки).
 5. Commit + push в main. Через ~10 минут телефон предложит «Обновить».
    Проверить сжатую страницу локально: `python3 ci/build_page.py app/assets/www/index.html /tmp/w`.
+`ci/debug.keystore` удалён: ключ APK только в секрете `MM_KEYSTORE_B64`.
 Новый APK (повысить `kShellVersion` и `version:` в pubspec) нужен только при изменении `main.dart`.
 Перед push делать `git pull --rebase` — сборка сама коммитит web/.
 
