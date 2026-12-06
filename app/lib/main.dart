@@ -11,6 +11,7 @@
 // v2.3: обновления принимаются только с подписью автора (Ed25519).
 // v2.4: вибрация-отклик {t:'hap', k:'tap'|'ok'|'warn'}.
 // v2.5: автокопии данных (14 дней) и «Отправить копию» через меню «Поделиться».
+// v2.6: виджет на главном экране (баланс, месяц, «+» — новая операция).
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -21,6 +22,7 @@ import 'package:cryptography/cryptography.dart' as cg;
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:home_widget/home_widget.dart';
 import 'package:local_auth/local_auth.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
@@ -31,7 +33,7 @@ const String kBaseUrl = 'https://mymoney.app/';
 const Color kBg = Color(0xFF121417);
 
 /// Версия самой оболочки (APK).
-const String kShellVersion = '2.5.0';
+const String kShellVersion = '2.6.0';
 
 /// Открытый ключ Ed25519: обновление ставится только с подписью закрытым ключом автора
 /// (секрет MM_UPDATE_KEY в GitHub). Чужое или повреждённое обновление отклоняется.
@@ -99,6 +101,8 @@ class _WebShellState extends State<WebShell> {
   final LocalAuthentication _auth = LocalAuthentication();
   bool _authBusy = false;
   double _kb = -1;
+  String? _wAct;
+  bool _booted = false;
 
   @override
   void initState() {
@@ -199,6 +203,19 @@ class _WebShellState extends State<WebShell> {
     }
 
     _controller = controller;
+    try {
+      final u = await HomeWidget.initiallyLaunchedFromHomeWidget();
+      if (u != null && u.host == 'add') _wAct = 'add';
+      HomeWidget.widgetClicked.listen((u) {
+        if (u != null && u.host == 'add') {
+          if (_booted) {
+            _js('window.mmWidget && mmWidget("add");');
+          } else {
+            _wAct = 'add';
+          }
+        }
+      });
+    } catch (_) {}
     final html = await _chooseHtml();
     final meta = await _readMeta();
     await _load(html, watch: _fromCache && meta['verified'] != true);
@@ -345,6 +362,13 @@ class _WebShellState extends State<WebShell> {
   }
 
   Future<void> _onBootOk() async {
+    _booted = true;
+    if (_wAct != null) {
+      final a = _wAct;
+      _wAct = null;
+      Future.delayed(const Duration(milliseconds: 400),
+          () => _js('window.mmWidget && mmWidget(${jsonEncode(a)});'));
+    }
     _watchdog?.cancel();
     _watchdog = null;
     if (_fromCache) {
@@ -475,6 +499,15 @@ class _WebShellState extends State<WebShell> {
         return;
       case 'rb':
         await _rollback();
+        return;
+      case 'wdg':
+        try {
+          for (final k in ['title', 'bal', 'sub']) {
+            await HomeWidget.saveWidgetData<String>(k, (msg[k] ?? '').toString());
+          }
+          await HomeWidget.updateWidget(
+              qualifiedAndroidName: 'az.mymoney.my_money.MoneyWidgetProvider');
+        } catch (_) {}
         return;
       case 'snap':
         await _snapSave((msg['name'] ?? '').toString(), (msg['data'] ?? '').toString());

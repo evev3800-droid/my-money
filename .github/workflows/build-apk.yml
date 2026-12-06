@@ -77,6 +77,9 @@ jobs:
           # androidx.webkit 1.14 требует Android Gradle plugin >= 8.1.1
           sed -i -E 's/(com\.android\.application"?\)? +version +")8\.1\.0"/\18.1.4"/' android/settings.gradle* || true
           grep -n "com.android.application" android/settings.gradle* || true
+          # Виджет главного экрана (home_widget)
+          python3 ../ci/android/patch_android.py
+          grep -n "MoneyWidgetProvider\|home_widget" android/app/src/main/AndroidManifest.xml
 
       - name: Зависимости
         working-directory: app

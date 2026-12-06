@@ -1,7 +1,7 @@
 name: my_money
 description: "Мои деньги — личный учёт денег, долгов и кредитов."
 publish_to: 'none'
-version: 2.5.0+39
+version: 2.6.0+40
 
 environment:
   sdk: '>=3.4.0 <4.0.0'
@@ -17,6 +17,7 @@ dependencies:
   cryptography: ^2.7.0
   local_auth: ^2.3.0
   share_plus: ^10.1.4
+  home_widget: ^0.7.0
 
 flutter:
   uses-material-design: true
