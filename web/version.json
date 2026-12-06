@@ -1,12 +1,12 @@
 {
- "v": "1.21.3",
+ "v": "1.22",
  "file": "index.html",
- "sha256": "6fc5da2025f2993fa5cdff8c5786ab7334136e62749402dd5f9f087e350a8ae4",
+ "sha256": "ee948128d410fe2e4f6d247da5bda9ef8ce8ebe2638f14232bfe974dfa9c858b",
  "min_shell": "2.1.0",
  "notes": {
-  "ru": "В операции по нескольким категориям (✂️) можно выбрать дату.",
-  "az": "Bir neçə kateqoriyalı əməliyyatda (✂️) tarix seçmək olar.",
-  "en": "Split operations (✂️) now have a date picker."
+  "ru": "Иконки категорий и подкатегорий подбираются по названию (на азербайджанском, русском и английском): Siqaret 🚬, Komunal işıq 💡, Benzin ⛽, Maaş 💰 и т. д. Один раз автоматически для категорий без иконки, дальше — Меню → «Иконки категорий по названию».",
+  "az": "Kateqoriya və alt kateqoriya ikonları adına görə seçilir (azərbaycan, rus, ingilis): Siqaret 🚬, Komunal işıq 💡, Benzin ⛽, Maaş 💰 və s. İkonu olmayanlar üçün bir dəfə avtomatik, sonra — Menyu → «Kateqoriya ikonları adlarına görə».",
+  "en": "Category and subcategory icons are picked by name. Once automatically for those without an icon, later via Menu → Category icons by name."
  },
- "sig": "UFAno0MJc2YFU6Rfl0WKOxe5P6rhVLgzbGpHCIxZ77AEjswEQRBLP9kDn0xT8vrt0RVfWYATAMbQb6/exbhgDQ=="
+ "sig": "QVWkBZdx2V61LLQxO2XHWj1hVrHf34Xf7TGys9l6BytiJeyzHN2G9GZRE8PROwMx0mPopWsAjC5QzW4EoYfqCA=="
 }
