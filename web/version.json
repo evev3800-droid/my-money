@@ -1,12 +1,12 @@
 {
- "v": "1.27.1",
+ "v": "1.27.2",
  "file": "index.html",
- "sha256": "3d2b445d88f5ff193ca4a41e8742149e2ddc1fdc235f759bef5b1de92580ff10",
+ "sha256": "beadd65dfd1d2bcab9a578f373b2267661197a8c752c78eef12cfbf77af87b8e",
  "min_shell": "2.1.0",
  "notes": {
-  "ru": "Листание периодов в «Категориях» стало плавным: экран едет за пальцем и мягко сменяется следующим периодом.",
-  "az": "«Kateqoriyalar»da dövr vərəqləmə rəvan oldu: ekran barmağın ardınca gedir və növbəti dövrə yumşaq keçir.",
-  "en": "Period swiping in Categories is now smooth: the screen follows your finger and glides into the next period."
+  "ru": "«Категории» листаются как страницы: соседний период виден сразу и едет вместе с пальцем, без мигания.",
+  "az": "«Kateqoriyalar» səhifə kimi vərəqlənir: qonşu dövr dərhal görünür və barmaqla birgə gəlir, yanıb-sönmə yoxdur.",
+  "en": "Categories page like a book: the neighbouring period is visible right away and moves with your finger, no flicker."
  },
- "sig": "UsRmrbNbi/eGJkNoypSMsbiuKDtBvNrdlcR/lBbGig0ZUO4RrZ21hpmI+B7mxG5aNzDE++x17tFTo5OSPoHcAA=="
+ "sig": "GoP3bcnlulyn2MKyi/aatRrQKPcS1p3f/m8nyRkkPSLgnGbhNPt5bcQ4bZc9nMdECHCG7lSfvEg17RZJhDZrCA=="
 }
