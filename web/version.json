@@ -1,12 +1,12 @@
 {
- "v": "1.25.1",
+ "v": "1.26",
  "file": "index.html",
- "sha256": "25ffeddb2077d18f74a2ea44cebd4a04c2022e2b298ec1edbb052e94a6143d9f",
+ "sha256": "db9248897229a418ce22619de16ca858b68268339bc1f2af22dcb5fb8dbf259a",
  "min_shell": "2.1.0",
  "notes": {
-  "ru": "Категории: плитку, брошенную на другую категорию, меняют с ней местами.",
-  "az": "Kateqoriyalar: plitəni başqa kateqoriyanın üstünə buraxanda ikisi yerini dəyişir.",
-  "en": "Categories: dropping a tile on another category swaps the two."
+  "ru": "Объёмная диаграмма: толщина, блик, раскрытие по кругу. Нажмите на сектор — он выезжает, в центре сумма и процент; ещё раз — список операций. Выключается в «Оформлении».",
+  "az": "Həcmli diaqram: qalınlıq, parıltı, dairəvi açılış. Dilimə toxunun — o çıxır, mərkəzdə məbləğ və faiz görünür; bir də toxunun — əməliyyatlar siyahısı. «Görünüş»də söndürmək olar.",
+  "en": "3D chart: depth, highlight, circular reveal. Tap a slice to pop it out with amount and percent; tap again for the list. Can be turned off in Appearance."
  },
- "sig": "moFfzSn//MRFr96nzWDQnOarB/EjHO6IGJEoC6ZwMFGJbUniVoReEuYzgEOMAQa/ME4uoPLwhBlSosWakrnpAw=="
+ "sig": "x2H0WPA+hHAdpIUiEM6ZDe9njOxwZ0c2g1rT2HKq2ljPhmdZyqceUiRo8zpNFFDhHXrXdAOaGjfAUx1JtcDoAg=="
 }
