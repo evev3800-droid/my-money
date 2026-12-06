@@ -1,11 +1,11 @@
 {
- "v": "1.19",
+ "v": "1.20",
  "file": "index.html",
- "sha256": "52fc1c7dad73d6f6f2f7c3e3e290a27928fc7f5d2cbbd72a7ec1c83dc326430a",
+ "sha256": "2d6248d58565c5b8ed9da5d49041a988785e50dd1938be97de081d3aa71797eb",
  "min_shell": "2.1.0",
  "notes": {
-  "ru": "«5D»: анимации (переходы между разделами, счётчик баланса, появление новой операции), вибрация при нажатиях, сохранении и превышении лимита (лучше всего с приложением 2.4) и звук монетки при сохранении. Всё включается и выключается в «Оформлении».",
-  "az": "«5D»: animasiyalar (bölmələr arası keçid, balans sayğacı, yeni əməliyyatın görünməsi), basanda, saxlayanda və limit aşılanda titrəmə (ən yaxşısı tətbiq 2.4 ilə) və saxlananda sikkə səsi. Hamısı «Görünüş»də yandırılıb-söndürülür.",
-  "en": "«5D»: animations, haptics on taps, saving and limit warnings (best with app 2.4) and a coin sound on saving. All switchable in Appearance."
+  "ru": "Резервные копии: раз в день приложение само сохраняет копию данных в телефоне (14 дней, можно вернуть любую), кнопка «Отправить копию» в Google Drive / Telegram / почту и напоминание раз в неделю. Нужно приложение 2.5.",
+  "az": "Ehtiyat nüsxələr: tətbiq gündə bir dəfə özü telefonda surət saxlayır (14 gün, istənilənini qaytarmaq olar), «Surəti göndər» düyməsi — Google Drive / Telegram / e-poçt və həftədə bir xatırlatma. Tətbiq 2.5 lazımdır.",
+  "en": "Backups: a daily automatic copy on the phone (kept 14 days, any can be restored), a «Send a copy» button for Google Drive / Telegram / e-mail and a weekly reminder. Needs app 2.5."
  }
 }
