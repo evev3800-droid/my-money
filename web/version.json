@@ -1,11 +1,11 @@
 {
- "v": "1.17",
+ "v": "1.18",
  "file": "index.html",
- "sha256": "d7d94a52127abbaf763963ea62a0e29cf160e075882f7e96c6f731029be2ec97",
+ "sha256": "e5020cbd389884de8fecb3f6c343e0cd7acbca53c319da63d28b06272d6fcc3c",
  "min_shell": "2.1.0",
  "notes": {
-  "ru": "Одна операция — несколько категорий: разделённая покупка (✂️) показывается в «Операциях» одной строкой с общей суммой и цветным кружком долей. Нажмите — можно изменить части или удалить всё сразу. Отчёты по-прежнему считают каждую категорию отдельно.",
-  "az": "Bir əməliyyat — bir neçə kateqoriya: bölünmüş alış (✂️) «Əməliyyatlar»da ümumi məbləğ və rəngli pay dairəsi ilə bir sətirdə göstərilir. Basın — hissələri dəyişmək və ya hamısını silmək olar. Hesabatlar hər kateqoriyanı ayrıca sayır.",
-  "en": "One operation — several categories: a split purchase (✂️) appears as one row with the total and a coloured share circle. Tap it to change the parts or delete it all. Reports still count each category separately."
+  "ru": "Три новых 3D-стиля в «Оформлении»: Неоморфизм (мягкие выпуклые элементы), Стекло (матовые слои на цветном фоне) и Глина 3D (объёмные кнопки, которые нажимаются). Плюс 3D-наклон баланса и карточек при движении телефона (можно выключить).",
+  "az": "«Görünüş»də üç yeni 3D üslub: Neomorfizm (yumşaq qabarıq elementlər), Şüşə (rəngli fonda buzlu qatlar) və Gil 3D (basılan həcmli düymələr). Üstəlik telefon hərəkət edəndə balans və kartların 3D əyilməsi (söndürmək olar).",
+  "en": "Three new 3D styles in Appearance: Neumorphism, Glass and Clay 3D, plus a 3D tilt of the balance and cards as the phone moves (can be turned off)."
  }
 }
