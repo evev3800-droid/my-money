@@ -1,12 +1,12 @@
 {
- "v": "1.27.4",
+ "v": "1.27.5",
  "file": "index.html",
- "sha256": "9d884912395d01008207c1dcd30525959bc2b3e8f63335bbc984d361f2e2d89d",
+ "sha256": "212541b27c626fb8b4b994acf0ee78a531b65d3f2bdee27fbbcc291b68b17a3b",
  "min_shell": "2.1.0",
  "notes": {
-  "ru": "Иконки больше не мигают: при листании остаётся уже нарисованная страница, а нижнее меню и шапка перерисовываются только при изменениях.",
-  "az": "İkonlar artıq yanıb-sönmür: vərəqləyəndə artıq çəkilmiş səhifə qalır, alt menyu və başlıq yalnız dəyişiklik olanda yenidən çəkilir.",
-  "en": "Icons no longer flicker: paging keeps the already drawn page, and the bottom menu and header redraw only when something changes."
+  "ru": "Плавное листание «Категорий»: три готовые страницы просто сдвигаются, без перерисовки. Диаграмма стала легче для телефона (без фильтров), наклон телефона во время свайпа не мешает.",
+  "az": "«Kateqoriyalar» rəvan vərəqlənir: üç hazır səhifə sadəcə sürüşür, yenidən çəkilmir. Diaqram telefon üçün yüngülləşdi (filtrsiz), sürüşdürmə zamanı telefonun əyilməsi mane olmur.",
+  "en": "Smooth Category paging: three ready pages just slide, nothing is redrawn. The chart is lighter for the phone (no filters), and tilt pauses while swiping."
  },
- "sig": "1NUAKjqSx0EeLyEfjAjUoPOWUjmmJsb6fDqXS8ELZBAjgx41G8wF+iRgRwAlyYkrfFhFpbYLGFPArmubwe65Bg=="
+ "sig": "uGN0RJabFjmqhnznuw1xn25kAyivldQYL36WBJQXp/Kn8I62mZ9/qgOBtpZZmEI9fHlPCGbv+Il0Jww1V56sCw=="
 }
