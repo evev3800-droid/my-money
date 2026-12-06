@@ -1,11 +1,11 @@
 {
- "v": "1.21",
+ "v": "1.21.1",
  "file": "index.html",
- "sha256": "77959f261a564be2e2c69ee787f67d3e0e6a228689105a66214c9dcf4f7e9384",
+ "sha256": "bf81b447e180520eac1ed3f604b82c8834567f38dbfe53bfc4339b2cb11d4a20",
  "min_shell": "2.1.0",
  "notes": {
-  "ru": "Виджет на главном экране (приложение 2.6): общий баланс, расход и приход за месяц и кнопка «+» — сразу новая операция. Если включён PIN-код или скрыты суммы, виджет показывает «•••••».",
-  "az": "Ana ekran vidjeti (tətbiq 2.6): ümumi balans, ayın xərci və gəliri, «+» düyməsi — dərhal yeni əməliyyat. PIN kod və ya gizli məbləğlər aktivdirsə, vidjet «•••••» göstərir.",
-  "en": "Home screen widget (app 2.6): total balance, this month’s spending and income, and a «+» button for a new operation. With a PIN or hidden amounts it shows «•••••»."
+  "ru": "В операции по нескольким категориям (✂️) появилось поле заметки — можно написать или изменить комментарий и #теги.",
+  "az": "Bir neçə kateqoriyalı əməliyyatda (✂️) qeyd sahəsi əlavə olundu — şərh və #teqləri yazmaq və dəyişmək olar.",
+  "en": "Split operations (✂️) now have a note field for comments and #tags."
  }
 }
