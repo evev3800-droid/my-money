@@ -1,12 +1,12 @@
 {
- "v": "1.23",
+ "v": "1.23.1",
  "file": "index.html",
- "sha256": "ef6c7f22c3f56bd89e818ed4248a50421a908a752180408bff3c9fa7d3eb23cf",
+ "sha256": "d4d04488e17245515c9ac332430d7302e777672ca3f8e1ef648a8ec62b9760d4",
  "min_shell": "2.1.0",
  "notes": {
-  "ru": "Разделённая операция может включать перевод: например, заплатили картой 126 ₼, а 95 ₼ вам вернули наличными — часть 95 ₼ «⇄ на счёт Наличные», расходом считаются только 31 ₼. ✂️ работает и в окне перевода.",
-  "az": "Bölünmüş əməliyyata köçürmə də daxil ola bilər: məsələn, kartla 126 ₼ ödəmisiniz, 95 ₼-ı sizə nağd qaytarıblar — 95 ₼ hissəsi «⇄ Nağd hesabına», xərc kimi yalnız 31 ₼ sayılır. ✂️ köçürmə pəncərəsində də işləyir.",
-  "en": "A split can include a transfer: e.g. paid 126 ₼ by card and got 95 ₼ back in cash — the 95 ₼ part goes «⇄ to Cash», only 31 ₼ counts as spending. ✂️ also works in the transfer window."
+  "ru": "Разделённые операции (✂️) тоже можно перетаскивать долгим нажатием.",
+  "az": "Bölünmüş əməliyyatları (✂️) da basılı saxlayıb yerini dəyişmək olar.",
+  "en": "Split operations (✂️) can be reordered by long press too."
  },
- "sig": "XcTGhgJl2T3sZC9SrWVvcWWc2PsX7GQhtAkYAOr6ZxI4oep3OP+w0z33KQDzTwws6FX3ypcqm2NQdu3vmW53BQ=="
+ "sig": "Y1ZG6bsrhpHDgsaX06Hhn1bjcvCPoY24Sk1Ym/MX6E/rF7TZo+nU+vKQted57eGE6dd0P96Y7LJSG7FNm7lWCA=="
 }
