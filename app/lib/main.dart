@@ -9,6 +9,7 @@
 // v2.2: вход по отпечатку пальца (local_auth), PIN-код остаётся запасным.
 // v2.2.1: клавиатура не сжимает страницу; её высота передаётся в mmKb(h).
 // v2.3: обновления принимаются только с подписью автора (Ed25519).
+// v2.4: вибрация-отклик {t:'hap', k:'tap'|'ok'|'warn'}.
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -28,7 +29,7 @@ const String kBaseUrl = 'https://mymoney.app/';
 const Color kBg = Color(0xFF121417);
 
 /// Версия самой оболочки (APK).
-const String kShellVersion = '2.3.0';
+const String kShellVersion = '2.4.0';
 
 /// Открытый ключ Ed25519: обновление ставится только с подписью закрытым ключом автора
 /// (секрет MM_UPDATE_KEY в GitHub). Чужое или повреждённое обновление отклоняется.
@@ -433,6 +434,20 @@ class _WebShellState extends State<WebShell> {
         return;
       case 'rb':
         await _rollback();
+        return;
+      case 'hap':
+        switch (msg['k']) {
+          case 'ok':
+            await HapticFeedback.mediumImpact();
+            break;
+          case 'warn':
+            await HapticFeedback.heavyImpact();
+            await Future.delayed(const Duration(milliseconds: 120));
+            await HapticFeedback.heavyImpact();
+            break;
+          default:
+            await HapticFeedback.lightImpact();
+        }
         return;
       case 'bioq':
         await _js('window.mmBioAvail && mmBioAvail(${await _bioAvailable()});');
