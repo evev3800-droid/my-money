@@ -1,12 +1,12 @@
 {
- "v": "1.25",
+ "v": "1.25.1",
  "file": "index.html",
- "sha256": "fd6bba57a987c79c825afd59e2ab6f4b1b869b0460f739af1b99242f9f507279",
+ "sha256": "25ffeddb2077d18f74a2ea44cebd4a04c2022e2b298ec1edbb052e94a6143d9f",
  "min_shell": "2.1.0",
  "notes": {
-  "ru": "Категории: в режиме редактирования удерживайте плитку и перетащите её на новое место. Подкатегории в окне категории тоже можно перетаскивать.",
-  "az": "Kateqoriyalar: redaktə rejimində plitəni basıb saxlayın və yeni yerə sürüşdürün. Kateqoriya pəncərəsində alt kateqoriyaların da yerini belə dəyişmək olar.",
-  "en": "Categories: in edit mode hold a tile and drag it to a new place. Subcategories in the category screen can be dragged too."
+  "ru": "Категории: плитку, брошенную на другую категорию, меняют с ней местами.",
+  "az": "Kateqoriyalar: plitəni başqa kateqoriyanın üstünə buraxanda ikisi yerini dəyişir.",
+  "en": "Categories: dropping a tile on another category swaps the two."
  },
- "sig": "vfWJ3fmwoxjm3fNIxbB20zR3w8b7P3aKHR8Mc8bxgSkVYkJ9/FcVLSGT02+KWiQvlU+jKpxwsMMn0sWm3Y4cDw=="
+ "sig": "moFfzSn//MRFr96nzWDQnOarB/EjHO6IGJEoC6ZwMFGJbUniVoReEuYzgEOMAQa/ME4uoPLwhBlSosWakrnpAw=="
 }
