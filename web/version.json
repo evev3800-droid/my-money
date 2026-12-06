@@ -1,12 +1,12 @@
 {
- "v": "1.27.2",
+ "v": "1.27.3",
  "file": "index.html",
- "sha256": "beadd65dfd1d2bcab9a578f373b2267661197a8c752c78eef12cfbf77af87b8e",
+ "sha256": "8ab0a06ef258460bedd188763009a28bc35c9380462fc762a12e9f40688d6ac4",
  "min_shell": "2.1.0",
  "notes": {
-  "ru": "«Категории» листаются как страницы: соседний период виден сразу и едет вместе с пальцем, без мигания.",
-  "az": "«Kateqoriyalar» səhifə kimi vərəqlənir: qonşu dövr dərhal görünür və barmaqla birgə gəlir, yanıb-sönmə yoxdur.",
-  "en": "Categories page like a book: the neighbouring period is visible right away and moves with your finger, no flicker."
+  "ru": "Листание «Категорий» стало быстрее: соседние периоды готовятся заранее, страница встаёт сразу, название периода меняется в момент отпускания.",
+  "az": "«Kateqoriyalar» vərəqləməsi sürətləndi: qonşu dövrlər əvvəlcədən hazırlanır, səhifə dərhal yerinə oturur, dövrün adı barmağı buraxan an dəyişir.",
+  "en": "Category paging is faster: neighbouring periods are prepared in advance, the page settles at once and the period title changes as you let go."
  },
- "sig": "GoP3bcnlulyn2MKyi/aatRrQKPcS1p3f/m8nyRkkPSLgnGbhNPt5bcQ4bZc9nMdECHCG7lSfvEg17RZJhDZrCA=="
+ "sig": "WHjbBfXfx9iYfv+SNdw1+WqAZUBKWfmGgW8FKtHEi36JhrRQKh+YC/rMbjiWvD+iDWJMKOwDohAgt0oi5nWgCQ=="
 }
