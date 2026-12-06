@@ -1,12 +1,12 @@
 {
- "v": "1.26.1",
+ "v": "1.27",
  "file": "index.html",
- "sha256": "0758b938fde1f532db7ceb2debb7a2a0fdfabb93fff2cb281817f5488bc4a3cd",
+ "sha256": "12e288e9e1e13fe76c04a64ed338bda258e8ac28d7f8e330814625ab6f894f45",
  "min_shell": "2.1.0",
  "notes": {
-  "ru": "Диаграмма стала выпуклой: кольцо выглядит как объёмная трубка с бликом посередине.",
-  "az": "Diaqram qabarıq oldu: halqa ortasında parıltısı olan həcmli boru kimi görünür.",
-  "en": "The chart is now convex: the ring looks like a rounded tube with a highlight along the middle."
+  "ru": "«Категории»: проведите пальцем вправо — предыдущий период, влево — следующий. Работает для дня, недели, месяца, года и своего периода; «Весь период» не листается.",
+  "az": "«Kateqoriyalar»: barmağı sağa sürüşdürün — əvvəlki dövr, sola — növbəti. Gün, həftə, ay, il və öz dövrünüz üçün işləyir; «Bütün dövr» vərəqlənmir.",
+  "en": "Categories: swipe right for the previous period, left for the next. Works for day, week, month, year and a custom range; “All time” does not scroll."
  },
- "sig": "CWlqE6y7RARbRdjehG1pYCSxsy2cqG/4kN7XMy8HS5iUtXkZvqngP+vuJG0UrFzDkQXsz4LLmdR99WoLeYAwDA=="
+ "sig": "9MHaoTuF2f9mxVG/JUbFCF1TcAv5jvY6Y8H0gN8nUo0Ey5eghhcGzLbAwAayeNWXGxcPCi7u04N1MS5ZDs4DAg=="
 }
