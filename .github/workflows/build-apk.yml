@@ -20,25 +20,33 @@ jobs:
         with:
           node-version: '20'
 
-      # Страница для телефонов: сжатый/запутанный код + подпись автора (секрет MM_UPDATE_KEY)
+      # Страница для телефонов: сжатый/запутанный код + подпись автора.
+      # Если секрет MM_UPDATE_KEY задан — сборка сама публикует подписанную web/.
+      # Если нет — web/ готовится и подписывается автором локально (ci/build_page.py) и не трогается здесь.
       - name: Сборка страницы
         env:
           MM_UPDATE_KEY: ${{ secrets.MM_UPDATE_KEY }}
         run: |
           pip install --quiet cryptography
-          python3 ci/build_page.py app/assets/www/index.html web
+          python3 ci/build_page.py app/assets/www/index.html _build
 
-      # Обновление «по воздуху» уходит на телефоны только после успешных тестов и сборки страницы
       - name: Публикация обновления (web/)
+        env:
+          HAS_KEY: ${{ secrets.MM_UPDATE_KEY != '' }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add web
-          if ! git diff --cached --quiet; then
-            git commit -q -m "web: страница $(python3 -c "import json;print(json.load(open('web/version.json'))['v'])") [skip ci]"
-            git pull -q --rebase origin main && git push -q origin HEAD:main
+          if [ "$HAS_KEY" = "true" ]; then
+            rm -rf web && cp -r _build web
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add web
+            if ! git diff --cached --quiet; then
+              git commit -q -m "web: страница $(python3 -c "import json;print(json.load(open('web/version.json'))['v'])") [skip ci]"
+              git pull -q --rebase origin main && git push -q origin HEAD:main
+            fi
+          else
+            python3 -c "import json;j=json.load(open('web/version.json'));print('web/', j['v'], 'подпись' if 'sig' in j else 'БЕЗ ПОДПИСИ')"
           fi
-          cp web/index.html app/assets/www/index.html
+          cp _build/index.html app/assets/www/index.html
 
       - uses: actions/setup-java@v4
         with:
