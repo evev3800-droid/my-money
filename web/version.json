@@ -1,11 +1,11 @@
 {
- "v": "1.20",
+ "v": "1.21",
  "file": "index.html",
- "sha256": "2d6248d58565c5b8ed9da5d49041a988785e50dd1938be97de081d3aa71797eb",
+ "sha256": "77959f261a564be2e2c69ee787f67d3e0e6a228689105a66214c9dcf4f7e9384",
  "min_shell": "2.1.0",
  "notes": {
-  "ru": "Резервные копии: раз в день приложение само сохраняет копию данных в телефоне (14 дней, можно вернуть любую), кнопка «Отправить копию» в Google Drive / Telegram / почту и напоминание раз в неделю. Нужно приложение 2.5.",
-  "az": "Ehtiyat nüsxələr: tətbiq gündə bir dəfə özü telefonda surət saxlayır (14 gün, istənilənini qaytarmaq olar), «Surəti göndər» düyməsi — Google Drive / Telegram / e-poçt və həftədə bir xatırlatma. Tətbiq 2.5 lazımdır.",
-  "en": "Backups: a daily automatic copy on the phone (kept 14 days, any can be restored), a «Send a copy» button for Google Drive / Telegram / e-mail and a weekly reminder. Needs app 2.5."
+  "ru": "Виджет на главном экране (приложение 2.6): общий баланс, расход и приход за месяц и кнопка «+» — сразу новая операция. Если включён PIN-код или скрыты суммы, виджет показывает «•••••».",
+  "az": "Ana ekran vidjeti (tətbiq 2.6): ümumi balans, ayın xərci və gəliri, «+» düyməsi — dərhal yeni əməliyyat. PIN kod və ya gizli məbləğlər aktivdirsə, vidjet «•••••» göstərir.",
+  "en": "Home screen widget (app 2.6): total balance, this month’s spending and income, and a «+» button for a new operation. With a PIN or hidden amounts it shows «•••••»."
  }
 }
