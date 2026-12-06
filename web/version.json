@@ -1,12 +1,12 @@
 {
- "v": "1.22",
+ "v": "1.23",
  "file": "index.html",
- "sha256": "ee948128d410fe2e4f6d247da5bda9ef8ce8ebe2638f14232bfe974dfa9c858b",
+ "sha256": "ef6c7f22c3f56bd89e818ed4248a50421a908a752180408bff3c9fa7d3eb23cf",
  "min_shell": "2.1.0",
  "notes": {
-  "ru": "Иконки категорий и подкатегорий подбираются по названию (на азербайджанском, русском и английском): Siqaret 🚬, Komunal işıq 💡, Benzin ⛽, Maaş 💰 и т. д. Один раз автоматически для категорий без иконки, дальше — Меню → «Иконки категорий по названию».",
-  "az": "Kateqoriya və alt kateqoriya ikonları adına görə seçilir (azərbaycan, rus, ingilis): Siqaret 🚬, Komunal işıq 💡, Benzin ⛽, Maaş 💰 və s. İkonu olmayanlar üçün bir dəfə avtomatik, sonra — Menyu → «Kateqoriya ikonları adlarına görə».",
-  "en": "Category and subcategory icons are picked by name. Once automatically for those without an icon, later via Menu → Category icons by name."
+  "ru": "Разделённая операция может включать перевод: например, заплатили картой 126 ₼, а 95 ₼ вам вернули наличными — часть 95 ₼ «⇄ на счёт Наличные», расходом считаются только 31 ₼. ✂️ работает и в окне перевода.",
+  "az": "Bölünmüş əməliyyata köçürmə də daxil ola bilər: məsələn, kartla 126 ₼ ödəmisiniz, 95 ₼-ı sizə nağd qaytarıblar — 95 ₼ hissəsi «⇄ Nağd hesabına», xərc kimi yalnız 31 ₼ sayılır. ✂️ köçürmə pəncərəsində də işləyir.",
+  "en": "A split can include a transfer: e.g. paid 126 ₼ by card and got 95 ₼ back in cash — the 95 ₼ part goes «⇄ to Cash», only 31 ₼ counts as spending. ✂️ also works in the transfer window."
  },
- "sig": "QVWkBZdx2V61LLQxO2XHWj1hVrHf34Xf7TGys9l6BytiJeyzHN2G9GZRE8PROwMx0mPopWsAjC5QzW4EoYfqCA=="
+ "sig": "XcTGhgJl2T3sZC9SrWVvcWWc2PsX7GQhtAkYAOr6ZxI4oep3OP+w0z33KQDzTwws6FX3ypcqm2NQdu3vmW53BQ=="
 }
