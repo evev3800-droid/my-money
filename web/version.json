@@ -1,12 +1,12 @@
 {
- "v": "1.23.1",
+ "v": "1.24",
  "file": "index.html",
- "sha256": "d4d04488e17245515c9ac332430d7302e777672ca3f8e1ef648a8ec62b9760d4",
+ "sha256": "1cf5b0d1570c625cfd8f38e912386309217f277b5065712a66daf7a1c5f9c00f",
  "min_shell": "2.1.0",
  "notes": {
-  "ru": "Разделённые операции (✂️) тоже можно перетаскивать долгим нажатием.",
-  "az": "Bölünmüş əməliyyatları (✂️) da basılı saxlayıb yerini dəyişmək olar.",
-  "en": "Split operations (✂️) can be reordered by long press too."
+  "ru": "Градиентные иконки: категории, счета и плитки в окне операции с переливом цвета и бликом. Выключается в «Оформлении».",
+  "az": "Qradiyentli ikonlar: kateqoriyalar, hesablar və əməliyyat pəncərəsindəki plitələr rəng keçidi və parıltı ilə. «Görünüş»də söndürmək olar.",
+  "en": "Gradient icons for categories, accounts and operation tiles. Can be turned off in Appearance."
  },
- "sig": "Y1ZG6bsrhpHDgsaX06Hhn1bjcvCPoY24Sk1Ym/MX6E/rF7TZo+nU+vKQted57eGE6dd0P96Y7LJSG7FNm7lWCA=="
+ "sig": "hgPa42lK2xiRwp3+9dZyzmVXUj7QEzp1HwzX37qe3qgxWadWS3RN/mEM2vytbHgmGxHgKXsmA8gnK59/lKjhDg=="
 }
