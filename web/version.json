@@ -1,12 +1,12 @@
 {
- "v": "1.27.5",
+ "v": "1.27.6",
  "file": "index.html",
- "sha256": "212541b27c626fb8b4b994acf0ee78a531b65d3f2bdee27fbbcc291b68b17a3b",
+ "sha256": "b79ff61a51b66b981209d08d98f0bf0df737df395c6133df104f0bd72ee9c4a9",
  "min_shell": "2.1.0",
  "notes": {
-  "ru": "Плавное листание «Категорий»: три готовые страницы просто сдвигаются, без перерисовки. Диаграмма стала легче для телефона (без фильтров), наклон телефона во время свайпа не мешает.",
-  "az": "«Kateqoriyalar» rəvan vərəqlənir: üç hazır səhifə sadəcə sürüşür, yenidən çəkilmir. Diaqram telefon üçün yüngülləşdi (filtrsiz), sürüşdürmə zamanı telefonun əyilməsi mane olmur.",
-  "en": "Smooth Category paging: three ready pages just slide, nothing is redrawn. The chart is lighter for the phone (no filters), and tilt pauses while swiping."
+  "ru": "Исправлено: после двух свайпов подряд в одну сторону подсказка внизу «Категорий» наезжала на плитки.",
+  "az": "Düzəldildi: eyni tərəfə iki dəfə ardıcıl sürüşdürəndən sonra «Kateqoriyalar»ın altındakı ipucu yazısı plitələrin üstünə çıxırdı.",
+  "en": "Fixed: after two swipes in a row in the same direction the hint text in Categories overlapped the tiles."
  },
- "sig": "uGN0RJabFjmqhnznuw1xn25kAyivldQYL36WBJQXp/Kn8I62mZ9/qgOBtpZZmEI9fHlPCGbv+Il0Jww1V56sCw=="
+ "sig": "XY637rBj1rNUV2P0Ks9JJPV7ADM3Yb5q7XF4git1cHw22rzK4op8Abju7eVkuIBQQdaeDmkveyHj1gWt7Y01DA=="
 }
