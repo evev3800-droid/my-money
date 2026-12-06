@@ -1,11 +1,11 @@
 {
- "v": "1.21.1",
+ "v": "1.21.2",
  "file": "index.html",
- "sha256": "bf81b447e180520eac1ed3f604b82c8834567f38dbfe53bfc4339b2cb11d4a20",
+ "sha256": "4563cac1eab548de5419613dc454815de1f6ed81691f0d8df1a310fa79ef5dcd",
  "min_shell": "2.1.0",
  "notes": {
-  "ru": "В операции по нескольким категориям (✂️) появилось поле заметки — можно написать или изменить комментарий и #теги.",
-  "az": "Bir neçə kateqoriyalı əməliyyatda (✂️) qeyd sahəsi əlavə olundu — şərh və #teqləri yazmaq və dəyişmək olar.",
-  "en": "Split operations (✂️) now have a note field for comments and #tags."
+  "ru": "Выбор категории для части (✂️) теперь такой же, как в обычной операции: плитки категорий с суммами, затем подкатегории.",
+  "az": "Hissə üçün kateqoriya seçimi (✂️) indi adi əməliyyatdakı kimidir: məbləğli kateqoriya plitələri, sonra alt kateqoriyalar.",
+  "en": "Choosing a category for a split part now looks like a normal operation: category tiles with sums, then subcategories."
  }
 }
