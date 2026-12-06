@@ -1,12 +1,12 @@
 {
- "v": "1.24",
+ "v": "1.25",
  "file": "index.html",
- "sha256": "1cf5b0d1570c625cfd8f38e912386309217f277b5065712a66daf7a1c5f9c00f",
+ "sha256": "fd6bba57a987c79c825afd59e2ab6f4b1b869b0460f739af1b99242f9f507279",
  "min_shell": "2.1.0",
  "notes": {
-  "ru": "Градиентные иконки: категории, счета и плитки в окне операции с переливом цвета и бликом. Выключается в «Оформлении».",
-  "az": "Qradiyentli ikonlar: kateqoriyalar, hesablar və əməliyyat pəncərəsindəki plitələr rəng keçidi və parıltı ilə. «Görünüş»də söndürmək olar.",
-  "en": "Gradient icons for categories, accounts and operation tiles. Can be turned off in Appearance."
+  "ru": "Категории: в режиме редактирования удерживайте плитку и перетащите её на новое место. Подкатегории в окне категории тоже можно перетаскивать.",
+  "az": "Kateqoriyalar: redaktə rejimində plitəni basıb saxlayın və yeni yerə sürüşdürün. Kateqoriya pəncərəsində alt kateqoriyaların da yerini belə dəyişmək olar.",
+  "en": "Categories: in edit mode hold a tile and drag it to a new place. Subcategories in the category screen can be dragged too."
  },
- "sig": "hgPa42lK2xiRwp3+9dZyzmVXUj7QEzp1HwzX37qe3qgxWadWS3RN/mEM2vytbHgmGxHgKXsmA8gnK59/lKjhDg=="
+ "sig": "vfWJ3fmwoxjm3fNIxbB20zR3w8b7P3aKHR8Mc8bxgSkVYkJ9/FcVLSGT02+KWiQvlU+jKpxwsMMn0sWm3Y4cDw=="
 }
