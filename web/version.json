@@ -1,11 +1,11 @@
 {
- "v": "1.16",
+ "v": "1.17",
  "file": "index.html",
- "sha256": "72c2de60bafb450b56257ee402fde5e53fe41013b2fd2e492c2ad21ce9dfa6f0",
+ "sha256": "d7d94a52127abbaf763963ea62a0e29cf160e075882f7e96c6f731029be2ec97",
  "min_shell": "2.1.0",
  "notes": {
-  "ru": "Защита: код приложения на телефоне сжат и запутан, обновления подписываются ключом автора (приложение 2.3 принимает только подписанные), ключи сборки убраны из открытого кода. © в «О приложении».",
-  "az": "Qoruma: telefondakı kod sıxılıb və qarışdırılıb, yeniləmələr müəllifin açarı ilə imzalanır (tətbiq 2.3 yalnız imzalıları qəbul edir), yığım açarları açıq koddan çıxarılıb. «Proqram haqqında» bölməsində ©.",
-  "en": "Protection: the code on the phone is minified and obfuscated, updates are signed by the author (app 2.3 accepts only signed ones), build keys removed from open code. © in About."
+  "ru": "Одна операция — несколько категорий: разделённая покупка (✂️) показывается в «Операциях» одной строкой с общей суммой и цветным кружком долей. Нажмите — можно изменить части или удалить всё сразу. Отчёты по-прежнему считают каждую категорию отдельно.",
+  "az": "Bir əməliyyat — bir neçə kateqoriya: bölünmüş alış (✂️) «Əməliyyatlar»da ümumi məbləğ və rəngli pay dairəsi ilə bir sətirdə göstərilir. Basın — hissələri dəyişmək və ya hamısını silmək olar. Hesabatlar hər kateqoriyanı ayrıca sayır.",
+  "en": "One operation — several categories: a split purchase (✂️) appears as one row with the total and a coloured share circle. Tap it to change the parts or delete it all. Reports still count each category separately."
  }
 }
