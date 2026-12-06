@@ -1,12 +1,12 @@
 {
- "v": "1.26",
+ "v": "1.26.1",
  "file": "index.html",
- "sha256": "db9248897229a418ce22619de16ca858b68268339bc1f2af22dcb5fb8dbf259a",
+ "sha256": "0758b938fde1f532db7ceb2debb7a2a0fdfabb93fff2cb281817f5488bc4a3cd",
  "min_shell": "2.1.0",
  "notes": {
-  "ru": "Объёмная диаграмма: толщина, блик, раскрытие по кругу. Нажмите на сектор — он выезжает, в центре сумма и процент; ещё раз — список операций. Выключается в «Оформлении».",
-  "az": "Həcmli diaqram: qalınlıq, parıltı, dairəvi açılış. Dilimə toxunun — o çıxır, mərkəzdə məbləğ və faiz görünür; bir də toxunun — əməliyyatlar siyahısı. «Görünüş»də söndürmək olar.",
-  "en": "3D chart: depth, highlight, circular reveal. Tap a slice to pop it out with amount and percent; tap again for the list. Can be turned off in Appearance."
+  "ru": "Диаграмма стала выпуклой: кольцо выглядит как объёмная трубка с бликом посередине.",
+  "az": "Diaqram qabarıq oldu: halqa ortasında parıltısı olan həcmli boru kimi görünür.",
+  "en": "The chart is now convex: the ring looks like a rounded tube with a highlight along the middle."
  },
- "sig": "x2H0WPA+hHAdpIUiEM6ZDe9njOxwZ0c2g1rT2HKq2ljPhmdZyqceUiRo8zpNFFDhHXrXdAOaGjfAUx1JtcDoAg=="
+ "sig": "CWlqE6y7RARbRdjehG1pYCSxsy2cqG/4kN7XMy8HS5iUtXkZvqngP+vuJG0UrFzDkQXsz4LLmdR99WoLeYAwDA=="
 }
