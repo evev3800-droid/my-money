@@ -1,12 +1,12 @@
 {
- "v": "1.27.6",
+ "v": "1.27.7",
  "file": "index.html",
- "sha256": "b79ff61a51b66b981209d08d98f0bf0df737df395c6133df104f0bd72ee9c4a9",
+ "sha256": "ea01e73a81d811a033b9bb49662dc06bd93ea66f480b3448af5d5d074b34e981",
  "min_shell": "2.1.0",
  "notes": {
-  "ru": "Исправлено: после двух свайпов подряд в одну сторону подсказка внизу «Категорий» наезжала на плитки.",
-  "az": "Düzəldildi: eyni tərəfə iki dəfə ardıcıl sürüşdürəndən sonra «Kateqoriyalar»ın altındakı ipucu yazısı plitələrin üstünə çıxırdı.",
-  "en": "Fixed: after two swipes in a row in the same direction the hint text in Categories overlapped the tiles."
+  "ru": "Если приложение было в фоне больше минуты, при возврате открывается стартовая вкладка (Меню → Стартовая вкладка), а не последняя.",
+  "az": "Proqram bir dəqiqədən çox arxa fonda qalıbsa, qayıdanda sonuncu yox, başlanğıc vərəq açılır (Menyu → Başlanğıc vərəq).",
+  "en": "If the app was in the background for over a minute, returning opens the start tab (Menu → Start tab), not the last one."
  },
- "sig": "XY637rBj1rNUV2P0Ks9JJPV7ADM3Yb5q7XF4git1cHw22rzK4op8Abju7eVkuIBQQdaeDmkveyHj1gWt7Y01DA=="
+ "sig": "o1vMnNydlLXZGDj0X/FmUfhQtiySPNDCAitlkAzjEq898jTkayXaYs/W8C/slyrBVKw/mhf4iHEo9yyawfvIAg=="
 }
