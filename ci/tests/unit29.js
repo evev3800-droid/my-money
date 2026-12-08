@@ -24,7 +24,7 @@ run("act('pin3')");key('0000');ok('off wrong pin keeps',!!run('D.pin'));key('567
 for(const l of ['az','en']){run(`D.lang='${l}'`);run("lockShow('set')");ok('lock '+l,els['#lock'].innerHTML.length>200);run("lockHide()");run("openSheet(pinSheet());openSheet(fxSheet());openSheet(csvSheet(1));openSheet(csvSheet(0))");ok('sheets '+l,true)}
 run("D.lang='ru'");
 // goals status
-run(`D.goals=[{id:'g1',name:'Отпуск',tgt:1000,sv:0,cr:'2026-01-01',due:'2027-01-01'},{id:'g2',name:'Телефон',tgt:1000,sv:900,cr:'2026-01-01',due:'2027-01-01'},{id:'g3',name:'Старая',tgt:100,sv:1,cr:'2025-01-01',due:'2025-06-01'},{id:'g4',name:'Без срока',tgt:100,sv:0}]`);
+run(`D.goals=[{id:'g1',name:'Отпуск',tgt:1000,sv:0,cr:'2026-01-01',due:'2027-01-01'},{id:'g2',name:'Телефон',tgt:1000,sv:900,cr:'2026-01-01',due:'2036-01-01'},{id:'g3',name:'Старая',tgt:100,sv:1,cr:'2025-01-01',due:'2025-06-01'},{id:'g4',name:'Без срока',tgt:100,sv:0}]`);
 const gh=run('goals()');ok('behind shown',/Отстаёте/.test(gh));ok('on track shown',/По графику/.test(gh));ok('overdue shown',/Срок прошёл/.test(gh));
 ok('new goal gets cr',(()=>{run("ed={t:'goal',n:'Х',v:'100',d:'2027-05-05',i:''};T=0");return true})());
 // currency panel
