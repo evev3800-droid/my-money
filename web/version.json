@@ -1,12 +1,12 @@
 {
- "v": "1.28",
+ "v": "1.28.1",
  "file": "index.html",
- "sha256": "01211264b69161007dc14732bf2677bff3cd6bb58681ed19b8933758a1e28b75",
+ "sha256": "199f3d2d374c3adbac9fbd0460455a57ed69db8a86e5238e41158b78cef8803d",
  "min_shell": "2.1.0",
  "notes": {
-  "ru": "Долги: у кредитных и долговых счетов своя карточка — остаток долга, сколько выплачено, следующий платёж, график, последние операции и кнопка «Оплатить».",
-  "az": "Borclar: kredit və borc hesablarının öz kartı var — qalıq borc, nə qədər ödənilib, növbəti ödəniş, qrafik, son əməliyyatlar və «Ödə» düyməsi.",
-  "en": "Debts: loan and debt accounts get their own card — remaining debt, amount paid, next payment, schedule, recent operations and a Pay button."
+  "ru": "Ускорение: анимация вкладок и диаграммы стала лёгкой для телефона, остатки счетов считаются быстрее, наклон телефона не перегружает экран, «Стекло» легче.",
+  "az": "Sürətləndirmə: bölmə və diaqram animasiyası telefon üçün yüngülləşdi, hesab qalıqları daha tez hesablanır, telefonun əyilməsi ekranı yükləmir, «Şüşə» görünüşü yüngülləşdi.",
+  "en": "Speed-up: tab and chart animations are lighter, balances compute faster, tilt no longer overloads the screen, Glass is lighter."
  },
- "sig": "fKdP7dnfDgGrzebqivJbbVL0wzgXGyKoDoi5e9SXaQmqnOdVTWbiIGEs/SXTXjA0GUKBe5C2B2WfZpTtL3RSAA=="
+ "sig": "1EdrutUk7QiWoDh6NJj6E9kRp6wctPcW0E+rVSjEQ+1PSUDuPffQ7kKMaRCGZ1Ob6+zqYtC6ZldC4x4CiW6ADA=="
 }
