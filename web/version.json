@@ -1,12 +1,12 @@
 {
- "v": "1.27.7",
+ "v": "1.28",
  "file": "index.html",
- "sha256": "ea01e73a81d811a033b9bb49662dc06bd93ea66f480b3448af5d5d074b34e981",
+ "sha256": "01211264b69161007dc14732bf2677bff3cd6bb58681ed19b8933758a1e28b75",
  "min_shell": "2.1.0",
  "notes": {
-  "ru": "Если приложение было в фоне больше минуты, при возврате открывается стартовая вкладка (Меню → Стартовая вкладка), а не последняя.",
-  "az": "Proqram bir dəqiqədən çox arxa fonda qalıbsa, qayıdanda sonuncu yox, başlanğıc vərəq açılır (Menyu → Başlanğıc vərəq).",
-  "en": "If the app was in the background for over a minute, returning opens the start tab (Menu → Start tab), not the last one."
+  "ru": "Долги: у кредитных и долговых счетов своя карточка — остаток долга, сколько выплачено, следующий платёж, график, последние операции и кнопка «Оплатить».",
+  "az": "Borclar: kredit və borc hesablarının öz kartı var — qalıq borc, nə qədər ödənilib, növbəti ödəniş, qrafik, son əməliyyatlar və «Ödə» düyməsi.",
+  "en": "Debts: loan and debt accounts get their own card — remaining debt, amount paid, next payment, schedule, recent operations and a Pay button."
  },
- "sig": "o1vMnNydlLXZGDj0X/FmUfhQtiySPNDCAitlkAzjEq898jTkayXaYs/W8C/slyrBVKw/mhf4iHEo9yyawfvIAg=="
+ "sig": "fKdP7dnfDgGrzebqivJbbVL0wzgXGyKoDoi5e9SXaQmqnOdVTWbiIGEs/SXTXjA0GUKBe5C2B2WfZpTtL3RSAA=="
 }
