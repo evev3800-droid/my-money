@@ -1,12 +1,12 @@
 {
- "v": "1.28.1",
+ "v": "1.29",
  "file": "index.html",
- "sha256": "199f3d2d374c3adbac9fbd0460455a57ed69db8a86e5238e41158b78cef8803d",
+ "sha256": "97f6cbbb04eeec30dfcfebdbe04a193578546caf168c56021309c3aeaf896fcd",
  "min_shell": "2.1.0",
  "notes": {
-  "ru": "Ускорение: анимация вкладок и диаграммы стала лёгкой для телефона, остатки счетов считаются быстрее, наклон телефона не перегружает экран, «Стекло» легче.",
-  "az": "Sürətləndirmə: bölmə və diaqram animasiyası telefon üçün yüngülləşdi, hesab qalıqları daha tez hesablanır, telefonun əyilməsi ekranı yükləmir, «Şüşə» görünüşü yüngülləşdi.",
-  "en": "Speed-up: tab and chart animations are lighter, balances compute faster, tilt no longer overloads the screen, Glass is lighter."
+  "ru": "Долги переделаны: один список «Я должен / Мне должны / Закрытые» (кредитные счета и записи долгов вместе), правильные суммы, в строке — следующий платёж и прогресс. График банка можно привязать к кредитному счёту (Условия → Заполнить из графика банка).",
+  "az": "Borclar yenidən quruldu: vahid siyahı «Mən borcluyam / Mənə borcludurlar / Bağlanmış» (kredit hesabları və borc qeydləri birlikdə), düzgün cəmlər, sətirdə növbəti ödəniş və irəliləyiş. Bank qrafikini kredit hesabına bağlamaq olar (Şərtlər → Bank qrafikindən doldur).",
+  "en": "Debts reworked: one list “I owe / Owed to me / Closed” (loan accounts and debt records together), correct totals, next payment and progress in each row. A bank schedule can be linked to a loan account (Terms → Fill from the bank schedule)."
  },
- "sig": "1EdrutUk7QiWoDh6NJj6E9kRp6wctPcW0E+rVSjEQ+1PSUDuPffQ7kKMaRCGZ1Ob6+zqYtC6ZldC4x4CiW6ADA=="
+ "sig": "2gp2N73LZnh7vbTKRkR+HQ3roDQHR9Ueil6nZXqE+gAQmijYYCzxRzXstgze6lOwLNgBK2ECbj1qiM3fVpRTDg=="
 }
